@@ -46,7 +46,7 @@ const FILES = {
   'js/isle-gl.js': '7083258eefa62a35',
   'js/isle-art.js': '53eeef2940b745f2',
   'js/isle-view.js': 'de1a518adc5133b4',
-  'js/isle.js': '3390117ebd4d3b89',
+  'js/isle.js': '63cd811c8c094935',
   'js/isle-scenes.js': '5562eed6330dc896',
   'content/rounds.js': '4a51863556e2282c',
   'js/isle-rounds.js': '51ab46c5907c925d',
@@ -57,7 +57,7 @@ const FILES = {
   'icons/icon-192.png': '67c604791ec9f8f0',
   'icons/icon-512.png': 'ecf5c867f8327711'
 };
-const VERSION = 'b4f0965b7c';
+const VERSION = '26e6ff9662';
 /* BizQuest shares this web address. Only caches that start with this name are ever opened or cleared */
 const PRE = 'geoquest-files-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

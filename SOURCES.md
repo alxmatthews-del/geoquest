@@ -110,7 +110,7 @@ The list of topics, the command words and how marks are given come from AQA's ow
 
 ## My island
 
-The real facts in the Rivers rounds are only about the River Severn, Tewkesbury and Bewdley. They are the same facts as on the case study cards, so their sources are above. How rivers work follows AQA’s specification, checked with [BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zq2b9qt/revision/1) and [Internet Geography](https://www.internetgeography.net/topics/what-are-river-processes/).
+The real facts in the Rivers rounds are only about the River Severn, Tewkesbury and Bewdley. They are the same facts as on the case study cards, so their sources are above. How rivers work follows AQA’s specification. Valley shapes and spurs: [Tutor2u](https://tutor2u.net/geography/reference/gcse-geography-landforms-in-the-upper-course-river-landscapes-4)*, [Save My Exams](https://www.savemyexams.com/gcse/geography/aqa/18/revision-notes/3-physical-landscapes-in-the-uk/3-3-river-landscapes-in-the-uk/3-3-2-fluvial-landforms)*. Lag time: [Tutor2u](https://tutor2u.net/geography/reference/gcse-geography-flood-hydrographs-river-landscapes-9)*, [SimpleStudy](https://simplestudy.com/gb/gcse/aqa/geography/revision-notes/physical-landscapes-in-the-uk/33-river-landscapes-in-the-uk/335-hydrographs-and-flooding)*.
 
 The island is made up. So are its prices, its people, the speed of its rivers and every number on it.
 
