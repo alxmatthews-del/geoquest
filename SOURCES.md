@@ -50,6 +50,60 @@ Checked in December 2026 and January 2027. Some pages could only be read as sear
 
 **Bewdley**: [GOV.UK](https://www.gov.uk/government/news/major-flood-risk-management-scheme-completed-in-bewdley)*, [Landscape Institute](https://my.landscapeinstitute.org/case-study/bewdley-severnside-south-flood-alleviation-scheme/7ddf65c9-0fa7-e911-a9b4-002248014c7d)*, [Birmingham Post](https://www.birminghampost.co.uk/news/local-news/bewdley-defences-finally-finished-3975562)*, [Environment Agency](https://consult.environment-agency.gov.uk/engagement/bealesfrms/). Cost: £7 million or £11 million, so the card says “about £7 to £11 million”.
 
+## Urban issues
+
+**The world**: 33 megacities in 2025, 19 of them in Asia: [United Nations](https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025), Wikipedia.
+
+**Rio de Janeiro**
+- About 6.2 million people, and over 10 million with its suburbs: Brazil's 2022 census, Wikipedia. Sources give 11 to 13.5 million for the wider area.
+- Rocinha, about 72,000 people: [Brazil's statistics office](https://agenciadenoticias.ibge.gov.br/en/agencia-news/2184-news-agency/news/41813-2022-census-16-4-million-persons-in-brazil-lived-in-favelas-and-urban-communities), Wikipedia.
+- Share of people in favelas: sources say 22% to 27%, so the card says “more than 1 in 5”.
+- About half the sewage not cleaned: [Phnom Penh Post](https://www.pressreader.com/cambodia/the-phnom-penh-post/20220330/281938841425609)*, [Associated Press](https://www.si.com/olympics/2016/06/06/ap-oly-rio-filthy-water)*.
+- Favela-Bairro: [Inter-American Development Bank](https://www.iadb.org/en/news/rio-de-janeiro-gets-150-million-idb-loan-improve-living-conditions-favelas)*, its [study 10 years on](https://www.iadb.org/pt-br/favela-bairro-avaliacao-de-resultados-10-anos-depois)*, [RioOnWatch](https://rioonwatch.org/?p=15959)*. Its start year is given as 1993, 1994 or 1995, so the card has no year.
+
+**Bristol**
+- About 472,000 people, up about 10%, about 180 countries of birth, 91 main languages: [Bristol City Council](https://www.bristol.gov.uk/statistics-census-information/census-2021)*, [Office for National Statistics](https://cy.ons.gov.uk/visualisations/censusareachanges/E06000023)*. One later council page says 187 countries.
+- European Green Capital 2015: [European Union](https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/winning-cities/bristol-2015_en)*, [University of Bristol](https://bristol.ac.uk/city/bristol-is-famous-for/sustainability/)*.
+- Clean Air Zone from November 2022, nitrogen dioxide down about 13% in a year: council report, [TransportXtra](https://www.transportxtra.com/publications/new-transit/news/75117/no2-levels--13-inside-bristol-clean-air-zone)*.
+- Men in the richest areas live about 10 years longer: [council health report](https://www.bristol.gov.uk/files/documents/1566-jsna-life-expectancy/file)*. About 22,000 households waiting: council, [Bristol24/7](https://www.bristol247.com/news-and-features/news/extent-of-bristols-housing-crisis-revealed/)*.
+- Temple Quarter, up to 10,000 homes and 22,000 jobs, about 25 years: [council](https://www.bristol.gov.uk/temple-quarter)*, [GOV.UK](https://www.gov.uk/government/news/levelling-up-boost-to-bring-more-jobs-homes-and-opportunities-to-bristol)*.
+
+**Freiburg**
+- About 34% of trips by bike in 2016: [Streetsblog](https://usa.streetsblog.org/2022/10/19/cycling-through-covid-19-freiburg-and-munich-germany)*, City of York Council case study.
+- Trams, forest, water and waste: [Internet Geography](https://www.internetgeography.net/topics/sustainable-urban-living-freiburg/)*, [Tutor2u](https://www.tutor2u.net/geography/reference/gcse-geography-sustainability-in-freiburg-sustainable-urban-environments-2)*.
+- Vauban, and 59 homes that make more energy than they use: Wikipedia ([Solar Settlement](https://en.wikipedia.org/wiki/Solar_Settlement)), Internet Geography. The length of cycle paths was left out, because sources don't agree.
+
+## The economic world
+
+**Jamaica**
+- About 4.3 million visitors and US$4.3 billion in 2024: [Jamaica Information Service](https://jis.gov.jm/jamaica-earns-us4-3-billion-from-tourism/)*, [Jamaica Tourist Board](https://www.jtbonline.org/jamaica-tourism-generates-4-3-billion-in-2024/)*.
+- About a third of GDP: sources say 30% to 35%. Jobs: 162,400 to 175,000, so the card says “more than 160,000”.
+- Hurricane Melissa, 28 October 2025, about US$8.8 billion: [World Bank](https://www.worldbank.org/en/news/press-release/2025/11/19/world-bank-idb-estimate-hurricane-melissa-damage-to-jamaica-totals-all-time-high-of-us-8-8-billion)*, Inter-American Development Bank.
+- Beaches and reefs: [World Resources Institute](https://www.wri.org/research/coastal-capital-jamaica)*, University of York. No number is given for money that leaves, because no good source was found.
+
+**Nigeria**
+- Oil, about 80% of money from exports in 2023: [Nairametrics](https://nairametrics.com/2024/03/11/fx-devaluation-increased-production-spurs-37-growth-in-nigerias-oil-export-in-2023/)*, [Leadership](https://leadership.ng/nigerias-economy-still-mono-product-as-crude-oil-dominates-81-exports)*.
+- Life expectancy about 54, Human Development Index about 0.56: [United Nations](https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Statistical_Annex_HDI_Table.pdf)*, World Bank.
+- Bodo spills in 2008, £55 million in 2015: [Amnesty](https://www.amnesty.org/en/latest/news/2015/01/nigeria-long-awaited-victory-shell-finally-pays-out-million-over-niger-d/)*, [Leigh Day](https://www.leighday.co.uk/news/press-releases/2015-news/shell-agrees-55m-compensation-deal-for-niger-delta-community/)*. One source says 2008 and 2009.
+- Shell sold its land oil business in March 2025: [Shell](https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-completes-sale-of-spdc.html)*, S&P Global.
+- Mosquito nets: [Global Fund](https://www.theglobalfund.org/en/stories/2025/2025-09-10-nigeria-deploying-latest-tools-prevent-child-deaths-malaria/)*, [World Health Organization](https://afro.who.int/news/malaria-control-households-receive-over-eight-million-nets-kano)*.
+- The share of each type of job or GDP was left out, because sources don't agree.
+
+**The UK**
+- Services about 80% of GDP: [Office for National Statistics](https://www.ons.gov.uk/economy/grossdomesticproductgdp/articles/bluebook2026industryimpactanalysis/latest)*, Wikipedia. Manufacturing about 30% in 1970 and about 9% now: [Economics Help](https://www.economicshelp.org/blog/219307/economics/deindustrialisation-in-the-uk/)*, Reuters.
+- About 41% of exports go to the European Union: [GOV.UK](https://www.gov.uk/government/statistics/trade-and-investment-core-statistics-book/trade-and-investment-core-statistics-book)*, Wikipedia.
+- Cambridge Science Park, Liverpool2 and HS2: Wikipedia, and the projects' own pages*.
+
+## Resources and water
+
+- UK food, about 40% imported: [GOV.UK](https://gov.uk/government/statistics/united-kingdom-food-security-report-2024/united-kingdom-food-security-report-2024-theme-2-uk-food-supply-sources)*, [Farmers Weekly](https://www.fwi.co.uk/news/uk-food-self-sufficiency-falls-as-import-costs-rise)*.
+- UK electricity in 2024: [government energy statistics](https://assets.publishing.service.gov.uk/media/688a28656478525675739051/DUKES_2025_Chapter_5.pdf), [Carbon Brief](https://www.carbonbrief.org/analysis-uks-electricity-was-cleanest-ever-in-2024)*.
+- About 1 in 4 people in the world without safe water at home: [WHO and UNICEF](https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef)*.
+
+**Lesotho**: [Wikipedia](https://en.wikipedia.org/wiki/Lesotho_Highlands_Water_Project), [Engineering News](https://www.engineeringnews.co.za/article/lhwp-bridges-completed-dam-set-for-impoundment-by-mid-2027-2026-10-02)*. People who lost land or work: sources say 20,000 to 30,000. How many families moved was left out, because sources don't agree.
+
+**Wakel River Basin**: [Internet Geography](https://internetgeography.net/topics/wakal-river-basin-project)*, [Tutor2u](https://tutor2u.net/geography/reference/gcse-geography-wakel-river-basin-project-resource-management-water-8)*. Revision sites say under 250 mm of rain a year. [India's groundwater board](https://cgwb.gov.in/sites/default/files/2022-10/udaipur.pdf)* gives about 640 mm for the district, so no number is used. One source says the project ended in 2007, others say 2014.
+
 ## The course and the exam
 
 The list of topics, the command words and how marks are given come from AQA's own specification, papers and mark schemes for 8035. No real question, figure or mark scheme is in this project.

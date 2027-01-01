@@ -13,15 +13,15 @@
     { id: 'uk', paper: 1, mock: 1, name: 'UK landscapes', subs: { relief: 'Uplands, lowlands and rivers' } },
     { id: 'coasts', paper: 1, mock: 1, first: ['process', 'land', 'manage'], name: 'Coasts', subs: { process: 'Waves and processes', land: 'Coastal landforms', manage: 'Managing coasts' } },
     { id: 'rivers', paper: 1, mock: 1, first: ['process', 'basin', 'land', 'flood'], name: 'Rivers', subs: { process: 'Profiles and processes', basin: 'Drainage basins', land: 'River landforms', flood: 'Flooding and managing it' } },
-    { id: 'urban', paper: 2, mock: 1, name: 'Urban issues', subs: {} },
-    { id: 'economic', paper: 2, mock: 1, name: 'The changing economic world', subs: { dtm: 'Demographic Transition Model' } },
-    { id: 'resources', paper: 2, mock: 1, name: 'Resources and water', subs: {} },
+    { id: 'urban', paper: 2, mock: 1, first: ['world', 'rio', 'bristol'], name: 'Urban issues', subs: { world: 'How cities grow', rio: 'Rio de Janeiro', bristol: 'Bristol and UK cities', live: 'Sustainable cities and traffic' } },
+    { id: 'economic', paper: 2, mock: 1, first: ['gap', 'dtm', 'nigeria', 'uk'], name: 'The changing economic world', subs: { gap: 'Measuring and closing the gap', dtm: 'Demographic Transition Model', nigeria: 'Nigeria and big companies', uk: 'The UK economy' } },
+    { id: 'resources', paper: 2, mock: 1, first: ['uk', 'need', 'manage'], name: 'Resources and water', subs: { uk: 'Food, water and energy in the UK', need: 'Water: who has enough?', manage: 'Water: getting more and saving it' } },
     { id: 'fieldwork', paper: 3, mock: 1, name: 'Fieldwork', subs: { unseen: 'Unseen fieldwork', mine: 'My fieldwork' } },
     { id: 'issue', paper: 3, mock: 0, name: 'Issue evaluation', subs: {} },
     { id: 'skills', paper: 0, mock: 1, name: 'Skills', subs: { maps: 'Maps', graphs: 'Graphs', datamaps: 'Maps that show data', numbers: 'Numbers', photos: 'Photos, sketch maps and satellite images' } }
   ];
   G.topicOf = t => G.TOPICS.find(x => x.id === t);
-  G.subName = (t, u) => { const x = G.topicOf(t); return x ? x.name + (u && x.subs[u] ? ': ' + x.subs[u].charAt(0).toLowerCase() + x.subs[u].slice(1) : '') : ''; };
+  G.subName = (t, u) => { const x = G.topicOf(t); return x ? x.name + (u && x.subs[u] ? ': ' + (/^(Rio|Bristol|Nigeria|Demographic)/.test(x.subs[u]) ? x.subs[u] : x.subs[u].charAt(0).toLowerCase() + x.subs[u].slice(1)) : '') : ''; };
   /* the mock papers. Each date can be changed in Settings. t: which papers' topics to practise for it (0 is skills) */
   G.MOCKS = [{ id: 'p1', d: '2027-01-05', name: 'Paper 1', t: [1, 0] }, { id: 'p3', d: '2027-01-05', name: 'Fieldwork', t: [3, 0] }, { id: 'p2', d: '2027-01-12', name: 'Paper 2', t: [2, 0] }];
 })();

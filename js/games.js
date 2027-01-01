@@ -13,7 +13,7 @@
     }
     const p = G.PLACES[id], s = G.S.fc && G.S.fc.id === id ? G.S.fc : null; if (!s) {
       const r = G.rng(G.seed()), miss = (G.S.facts[id] || { miss: [] }).miss, key = x => KEY(p, x), first = L => r.shuffle(L).sort((a, b) => (miss.includes(key(b)) ? 1 : 0) - (miss.includes(key(a)) ? 1 : 0)), other = r.shuffle(G.allPlaces().filter(o => o.id !== id && o.t !== p.t && !(/rivers|coasts/.test(p.t) && /rivers|coasts/.test(o.t))));
-      const sec = [p.c, p.e, p.r].map((L, k) => L.map(x => [p.heads[k], x])), not = other.slice(0, 2).map(o => ['Not ' + p.name, r.pick(o.e.concat(o.c))]);
+      const sec = G.partsOf(p).map((L, k) => L.map(x => [p.heads[k], x])), not = other.slice(0, p.g ? 1 : 2).map(o => ['Not ' + p.name, r.pick(o.e.concat(o.c))]);
       const num = first(p.f.filter(x => /\d/.test(x[1]))).slice(0, 4);
       G.S.fc = { id, task, at: 0, bad: [], q: r.shuffle(sec.flatMap(L => first(L).slice(0, 2)).concat(not)), num: num.map(x => x[0]), seed: r.int(1, 1e9), step: 0 }; G.save(); return G.facts(id);
     }
@@ -33,7 +33,7 @@
     let busy = 0; G.dnd({ root: e, cards: () => $$('.fcard', e), spots: () => $$('.bin', e), drop: (x, b) => { if (busy || b.disabled) return; if (b.dataset.h === c[0]) { busy = 1; G.snd('ok'); b.classList.add('good'); setTimeout(() => { s.at++; G.save(); if (G.S.fc === s && e.isConnected) G.facts(p.id); }, G.calm() ? 250 : 500); } else { missed(s, KEY(p, c)); G.save(); b.disabled = true; b.classList.add('bad'); G.snd('no'); $('.res', e).textContent = /^Not/.test(c[0]) ? 'This one is about a different place.' : /^Not/.test(b.dataset.h) ? 'This one does belong here. Try another box.' : 'Not that box. Try another one.'; } } }); on(e, { stop: quit });
   }
   function numbers(p, s) {
-    const lab = s.num[s.at]; if (!lab) { s.step = 3; G.save(); return G.facts(p.id); } const r = G.rng(s.seed + 9 * (s.at + 2)), f = p.f.find(x => x[0] === lab), m = f[1].match(/\d[\d,.]*\d|\d/)[0], v = parseFloat(m.replace(/,/g, '')), dec = (m.split('.')[1] || '').length, F = r.shuffle([.5, .25, 1.6, 2, 3]).slice(0, 3), alt = F.map(k => { const y = /^(18|19|20)\d\d$/.test(m) ? v + Math.round((k - 1) * 12) : dec ? v * (k > 1 ? 1 + k / 20 : 1 - k / 8) : v * k, z = v >= 100 && !/^(18|19|20)\d\d$/.test(m) ? +y.toPrecision(2) : +y.toFixed(dec); return f[1].replace(m, /,/.test(m) ? G.num(z) : dec ? z.toFixed(dec) : String(z)); }), opts = r.shuffle(Array.from(new Set(alt.filter(x => x !== f[1]))).concat(f[1]));
+    const lab = s.num[s.at]; if (!lab) { s.step = 3; G.save(); return G.facts(p.id); } const r = G.rng(s.seed + 9 * (s.at + 2)), f = p.f.find(x => x[0] === lab), m = f[1].match(/\d[\d,.]*\d|\d/)[0], v = parseFloat(m.replace(/,/g, '')), dec = (m.split('.')[1] || '').length, F = r.shuffle([.5, .25, 1.6, 2, 3, .75, .35].slice(0, /%/.test(f[1]) && v > 33 ? 7 : 5)).filter(k => !/%/.test(f[1]) || v * k <= 100).slice(0, 3), alt = F.map(k => { const y = /^(18|19|20)\d\d$/.test(m) ? v + Math.round((k - 1) * 12) : dec ? v * (k > 1 ? 1 + k / 20 : 1 - k / 8) : v * k, z = v >= 100 && !/^(18|19|20)\d\d$/.test(m) ? +y.toPrecision(2) : +y.toFixed(dec); return f[1].replace(m, /,/.test(m) ? G.num(z) : dec ? z.toFixed(dec) : String(z)); }), opts = r.shuffle(Array.from(new Set(alt.filter(x => x !== f[1]))).concat(f[1]));
     const e = show('gm', bar(p, s) + choice(`${lab}: which is right? <small>${s.at + 1} of ${s.num.length}</small>`, opts)); pickOne(e, opts, f[1], () => missed(s, KEY(p, f)), () => { s.at++; G.save(); G.facts(p.id); }); on(e, { stop: quit });
   }
   function factsEnd(p, s) {
@@ -43,7 +43,7 @@
 
   /* ---------------- Which place?: choose the case study, then say why ---------------- */
   G.which = function (task) {
-    const w = G.S.wh, L = G.WHICH.map((x, i) => i).filter(i => G.S.mock[G.PLACES[G.WHICH[i][1]].t]); if (!w) { const r = G.rng(G.seed()), K = i => { const z = G.S.which[i]; return z === undefined ? 1 : z ? 2 : 0; }; G.S.wh = { task, at: 0, ok: 0, seed: r.int(1, 1e9), q: r.shuffle(L).sort((a, b) => K(a) - K(b)).slice(0, 5), step: 0, bad: 0 }; G.save(); return G.which(); }
+    const w = G.S.wh, M = G.WHICH.map((x, i) => i).filter(i => G.S.mock[G.PLACES[G.WHICH[i][1]].t]), now = task ? M.filter(i => G.nowTopics().includes(G.PLACES[G.WHICH[i][1]].t)) : [], L = now.length > 3 ? now : M; if (!w) { const r = G.rng(G.seed()), K = i => { const z = G.S.which[i]; return z === undefined ? 1 : z ? 2 : 0; }; G.S.wh = { task, at: 0, ok: 0, seed: r.int(1, 1e9), q: r.shuffle(L).sort((a, b) => K(a) - K(b)).slice(0, 5), step: 0, bad: 0 }; G.save(); return G.which(); }
     const stop = () => { G.S.wh = null; G.save(); G.home(); };
     if (w.at >= w.q.length) { if (w.task) G.tick(w.task); const e = show('end', `<div class="card done"><h1>Done</h1><p>You chose the right place and reason first time in <b>${w.ok} of ${w.q.length}</b>.</p></div><div class="foot"><button type="button" class="btn main" data-a="home">Home</button><button type="button" class="lnk" data-a="more">Play again</button></div>`); G.S.wh = null; G.save(); return on(e, { home: G.home, more: () => G.which() }); }
     const q = G.WHICH[w.q[w.at]], r = G.rng(w.seed + w.at), name = id => G.PLACES[id].name, step = w.step, opts = step ? r.shuffle([[q[2], 1]].concat(q[4].map(x => [x, 0]))) : r.shuffle([[name(q[1]), 1]].concat(q[3].map(x => [name(x[0]), 0, x[1]])));
@@ -54,7 +54,7 @@
   /* ---------------- Draw it: label it, put it in order, then draw it from memory ---------------- */
   const DRAWN = () => Object.keys(G.PIC).filter(id => id !== 'fallsteps' && !G.PIC[id].side);
   const ds = id => { const d = G.S.draw[id]; return !d ? 0 : d.b ? 1 : 2; };
-  G.weakPics = () => DRAWN().filter(id => G.S.mock[G.PIC[id].t] || id === 'dtm' && G.S.mock.economic && G.builtTopics().some(t => t.id === 'economic')).sort((a, b) => ds(a) - ds(b) || (G.S.draw[a] || { d: 0 }).d - (G.S.draw[b] || { d: 0 }).d);
+  G.weakPics = () => DRAWN().filter(id => G.S.mock[G.PIC[id].t]).sort((a, b) => ds(a) - ds(b) || (G.S.draw[a] || { d: 0 }).d - (G.S.draw[b] || { d: 0 }).d);
   G.drawIt = function (id, task) {
     if (!id) { const e = show('pls', top('Draw it') + `<div class="tiles">${DRAWN().map(x => `<button type="button" class="card tap pt" data-p="${x}"><span class="th">${G.pic(x, 'none')}</span><b>${G.PIC[x].name}</b><span>${['Not tried yet', 'Try this again', 'Right last time'][ds(x)]}</span></button>`).join('')}</div>`); $$('.pt', e).forEach(b => b.onclick = () => G.drawIt(b.dataset.p)); return on(e, { home: G.home }); }
     const p = G.PIC[id], steps = [p.L && p.L.length ? 'label' : 0, p.order ? 'order' : 0, 'draw'].filter(Boolean); let s = G.S.dr; if (!s || s.id !== id) { s = G.S.dr = { id, task, step: 0, bad: 0, seed: G.seed(), put: [], w: Date.now().toString(36) }; G.save(); }

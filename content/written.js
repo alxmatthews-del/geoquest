@@ -7,7 +7,7 @@
 (function () {
   const G = window.G, F = G.fig, pic = (id, how) => () => G.pic(id, how), table = (h, R) => `<table class="gt"><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${R.map(q => `<tr>${q.map((x, i) => i ? `<td>${typeof x === 'number' ? G.num(x) : x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</table>`;
   const W = (id, t, u, lv, m, o) => G.addQ(id, { t, u, lv, m, name: G.plainQ(o.q), w: 1, cmd: o.cmd }, () => Object.assign({ kind: 'w', m, stem: '', hint: '' }, o, { fig: o.fig ? o.fig() : '' }));
-  G.plainQ = s => s.replace(/<<(.+?)\|.+?>>/g, '$1');
+  G.W = W; G.plainQ = s => s.replace(/<<(.+?)\|.+?>>/g, '$1');
 
   W('wk1', 'skills', 'photos', 2, 4, { stem: 'This is a drawn scene. Use it like a photo in the exam.', fig: () => G.fig.scene('coast', ['A', 'B', 'C', 'D']), q: '<<Describe|Say what you can see. Don’t say why.>> the <<landforms|Natural shapes made from rock or sand.>> <<shown in the picture|Every point must be something you can see here.>>.', hint: 'Name each landform, then say what it looks like or where it is.',
     a: [['There is a steep rocky cliff on the left of the picture.', 'P', 'It names a landform and says where it is.'], ['At the bottom of the cliff there is a dark cave, at A.', 'F', 'It uses a letter from the picture.'], ['At C there is a tall stack, standing on its own in the sea.', 'P', 'It names a second landform.'], ['To the right, at D, there is a low stump, and a sandy beach is in the foreground.', 'F', 'It adds more detail from the picture.']], x: ['There is an arch at B, with a hole right through the rock.', 'The beach is curved, with people on it.'] });

@@ -7,6 +7,9 @@
   /* how well a topic is going, from 0 to 1. Not tried yet counts as weak */
   const skill = t => { let ok = 1, n = 3; Object.keys(G.S.prac.log).forEach(id => { const m = G.META[id]; if (m && m.t === t) G.S.prac.log[id].tries.slice(-2).forEach(x => { n++; ok += x.ok && !x.h ? 1 : 0; }); }); return ok / n; };
   const topicsFor = () => { const M = nextMocks(), P = M.length ? M.flatMap(x => x[0].t) : [0, 1, 2, 3], B = G.builtTopics().filter(t => G.S.mock[t.id]), L = B.filter(t => P.includes(t.paper)); return L.some(t => t.paper) ? L : B; };
+  /* the topics for the next mock. Case studies and diagrams on today's list come from these */
+  G.nowTopics = () => topicsFor().map(t => t.id);
+  const nowFirst = (L, t) => { const N = G.nowTopics(), A = L.filter(x => N.includes(t(x))); return A.length ? A : L; };
   function make() {
     const d = G.day(), old = G.S.plan || {}, L = topicsFor(), list = [], big = L.filter(t => t.paper && t.id !== 'fieldwork'), last = old.last || []; if (!L.length) { G.S.plan = { day: d, list: [], last }; return; }
     const weak = (A, no) => A.slice().sort((a, b) => (no.includes(a.id) ? 1 : 0) - (no.includes(b.id) ? 1 : 0) || skill(a.id) - skill(b.id) || (b.first ? 1 : 0) - (a.first ? 1 : 0))[0];
@@ -14,8 +17,8 @@
     if (G.due().length) list.push({ k: 'due', n: 'Try these again', m: 5 });
     if (G.CARDS[a.id] && (G.S.cards[a.id] || 0) < G.CARDS[a.id].length) list.push({ k: 'learn', t: a.id, n: 'Learn: ' + a.name, m: 5 });
     list.push({ k: 'six', t: a.id, n: '6 questions: ' + a.name, m: 9 }, { k: 'six', t: b.id, n: '5 questions: ' + b.name, c: 5, m: 6 });
-    const w = (c.id !== a.id && G.ids({ t: c.id }).some(id => G.META[id].w) ? c : a), pl = G.weakPlaces()[0]; if (pl) list.push({ k: 'facts', p: pl, n: 'Facts check: ' + G.PLACES[pl].name, m: 3 });
-    if (d % 2 || !G.weakPics().length) list.push({ k: 'which', n: 'Which place?', m: 4 }); else list.push({ k: 'draw', p: G.weakPics()[0], n: 'Draw it: ' + G.PIC[G.weakPics()[0]].name, m: 5 });
+    const w = (c.id !== a.id && G.ids({ t: c.id }).some(id => G.META[id].w) ? c : a), pl = nowFirst(G.weakPlaces(), x => G.PLACES[x].t)[0], dr = nowFirst(G.weakPics(), x => G.PIC[x].t)[0]; if (pl) list.push({ k: 'facts', p: pl, n: 'Facts check: ' + G.PLACES[pl].name, m: 3 });
+    if (d % 2 || !dr) list.push({ k: 'which', n: 'Which place?', m: 4 }); else list.push({ k: 'draw', p: dr, n: 'Draw it: ' + G.PIC[dr].name, m: 5 });
     const have = G.S.past.have || [], r = have.includes(w.id) ? w : have.includes(a.id) ? a : 0; if (r && d % 2) list.push({ k: 'real', t: r.id, n: '2 real questions: ' + r.name, m: 8 });
     else if (G.ids({ t: w.id }).some(id => G.META[id].w)) list.push({ k: 'long', t: w.id, n: 'One written answer: ' + w.name, m: 7 });
     list.forEach((x, i) => { x.id = d + '-' + i; }); G.S.plan = { day: d, list, last: [a.id, c.id] };

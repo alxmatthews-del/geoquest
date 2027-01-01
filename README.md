@@ -1,6 +1,6 @@
 # GeoQuest
 
-A game that teaches AQA GCSE Geography (8035). It is being built in phases. Phase 1 is exam practice for Paper 1, fieldwork and skills: learning cards, case studies, Topic Practice, Past Papers, Facts check, Which place?, Draw it and a daily list for the mocks.
+A game that teaches AQA GCSE Geography (8035). It is being built in phases. So far it has exam practice for Paper 1, Paper 2, fieldwork and skills: learning cards, case studies, Topic Practice, Past Papers, Facts check, Which place?, Draw it and a daily list for the mocks.
 
 - `content/` has the topics and questions. `js/` has the game. `css/` has how it looks. `lib/` has pdf.js, which reads exam papers you add on your own device.
 - `COVERAGE.md` lists the whole course and where each part is. `SOURCES.md` lists where the facts come from.
@@ -20,4 +20,5 @@ It is public. No exam papers, real questions, inserts, mark schemes, school file
     node tests/app-files.js              writes the list of files for offline use, or devices won't see the update
     sh tests/all.sh BIZQUEST_FOLDER      every test, side by side
     node tests/skills.js                 works out every skills question a second way
+    node tests/sums.js                   checks every other question, its sums and its answers
     PART=flow node tests/play.js         one part: iphone, small, ipad, laptop, flow, games, papers or next

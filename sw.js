@@ -2,7 +2,7 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '04eb5f5c575fedc0',
+  'index.html': '10108c7e1c77d3c4',
   'manifest.webmanifest': 'e8c51accc9a05a2a',
   'icons/icon-180.png': 'ab299e9bc0ee0538',
   'css/fonts.css': '68f8e478b218bd0d',
@@ -13,30 +13,33 @@ const FILES = {
   'js/core.js': '6c1521f3ae26a051',
   'js/look.js': '94ce85633ebf5c36',
   'js/sound.js': '357e0bb020bc20b5',
-  'js/figs.js': '65974ef91a544e88',
-  'js/pics.js': '97137c5130816e5a',
+  'js/figs.js': 'bd24f6880db5c7f2',
+  'js/pics.js': 'd1779efe50726ec1',
   'content/maps.js': 'f6897f0ae8d531e8',
-  'js/geo.js': 'c514dab4e18850a0',
-  'content/topics.js': 'af3c03e7b3523c22',
+  'js/geo.js': 'fddb59cd3c5f9d27',
+  'content/topics.js': '4c31fd5cc2cb4bff',
   'content/places.js': '8d1b83d62f461495',
+  'content/places2.js': 'b619d9b5c5527492',
   'content/skills.js': 'd2a8ee691c3b6ff8',
   'js/bank.js': '8ccc507d81f6d162',
-  'content/quick.js': 'fb994aeec8c94bf6',
-  'content/written.js': '199198cb2bc8c63b',
-  'content/words.js': 'a55533711e50a848',
-  'content/cards.js': 'ef300634defe8522',
-  'content/methods.js': 'c5631910661e3fcd',
+  'content/quick.js': '399fe4f75471e495',
+  'content/written.js': '7f231d03ef16142f',
+  'content/quick2.js': 'fc14ecd84fc63081',
+  'content/written2.js': 'a46d054cca1805bb',
+  'content/words.js': '381855e369e350b9',
+  'content/cards.js': '221c12aa1459e9f3',
+  'content/methods.js': '47a52dc93643286a',
   'js/hand.js': '2638eb49cf6974d3',
   'js/ink.js': '391d48ae81308a95',
   'js/ui.js': '68e5dca201defbc1',
-  'js/write.js': '15a67c57ff96e163',
-  'js/learn.js': '7f01657cb3e343c1',
-  'js/games.js': 'c3c49c6144c98ba7',
+  'js/write.js': 'f41dfa9ad4d94ee3',
+  'js/learn.js': '638ce3c0abb54abc',
+  'js/games.js': '274022760492f8ff',
   'js/field.js': 'acaa4bae84bce3b9',
   'js/split.js': 'eb67369ea59d60d2',
   'js/papers.js': '5bb05143e54eb656',
   'js/past.js': '17b023e810efad58',
-  'js/plan.js': '47ed86efc9a8a6cb',
+  'js/plan.js': 'd8e121480c885d76',
   'js/start.js': '5c5cc24e41117663',
   'js/app.js': '1c8f0c6a4f1775d3',
   'lib/pdf.min.js': '978fd1b2d134a98e',
@@ -44,7 +47,7 @@ const FILES = {
   'icons/icon-192.png': '67c604791ec9f8f0',
   'icons/icon-512.png': 'ecf5c867f8327711'
 };
-const VERSION = 'c78914be99';
+const VERSION = 'dcc566abed';
 /* BizQuest shares this web address. Only caches that start with this name are ever opened or cleared */
 const PRE = 'geoquest-files-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

@@ -40,7 +40,31 @@ Anything marked *not yet* is hidden in the game.
 
 ## Paper 2: the human environment
 
-*Not yet: Phase 3.* Only the Demographic Transition Model is there so far (Draw).
+| The course says | Where it is |
+|---|---|
+| World urban growth, push and pull, natural increase, megacities | Learn, Practise |
+| A city in a poorer country or NEE: why it matters, why it grows, opportunities, challenges | Learn, Practise, Place: Rio de Janeiro |
+| Planning that helps the urban poor | Learn, Practise, Place: Favela-Bairro in Rio *(our suggestion: check with the teacher)* |
+| Where people live in the UK | Learn, Practise |
+| A UK city: why it matters, migration, opportunities, challenges, brownfield and greenfield, sprawl, commuter villages | Learn, Practise, Place: Bristol |
+| Urban regeneration | Learn, Practise, Place: Temple Quarter in Bristol *(our suggestion: check with the teacher)* |
+| Sustainable urban living: water, energy, waste, green space | Learn, Practise, Draw (sustainable city), Place: Freiburg |
+| Traffic plans | Learn, Practise, Place: Freiburg |
+| Measures of development and their limits | Learn, Practise |
+| Demographic Transition Model, population pyramids | Learn, Practise, Draw |
+| Causes and results of uneven development | Learn, Practise |
+| Ways to close the gap: investment, industry, tourism, aid, intermediate technology, fair trade, debt relief, microfinance | Learn, Practise |
+| Tourism reducing the gap | Learn, Practise, Place: Jamaica |
+| A fast-growing NEE: importance, changing jobs, TNCs, trade and politics, aid, environment, quality of life | Learn, Practise, Place: Nigeria |
+| UK economic change, deindustrialisation, post-industrial economy, science parks | Learn, Practise, Place: the UK economy |
+| Greener industry, rural change | Learn, Practise. No named example is on the school's list |
+| Transport, north-south divide, UK links with the world | Learn, Practise, Place: the UK economy |
+| Food, water and energy: why they matter, who has them | Learn, Practise |
+| UK food, water and energy | Learn, Practise |
+| Water: demand, supply, insecurity and its effects | Learn, Practise |
+| Ways to get more water, large transfer scheme | Learn, Practise, Draw (transfer), Place: Lesotho |
+| Using water sustainably, a local scheme | Learn, Practise, Draw (rainwater tank), Place: Wakel River Basin |
+| Food and energy options | Not taken by this school. Left out on purpose |
 
 ## Paper 3
 
@@ -81,4 +105,4 @@ Anything marked *not yet* is hidden in the game.
 
 ## Tests
 
-`tests/skills.js` works out every skills question a second way. `tests/play.js` plays every question right and wrong on four screen sizes, in light and dark, plus the games, a made-up exam paper, closing halfway, and BizQuest next door.
+`tests/skills.js` works out every skills question a second way. `tests/sums.js` does the same for every other question, and checks that each has one right answer, that each full answer gets full marks, and that the longest answer isn’t a clue. `tests/play.js` plays every question right and wrong on four screen sizes, in light and dark, plus the games, a made-up exam paper, closing halfway, and BizQuest next door.

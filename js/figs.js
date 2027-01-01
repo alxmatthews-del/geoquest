@@ -27,7 +27,7 @@
   F.line = o => {
     const f = frame(o), x = v => f.L + (v - o.x0) / (o.x1 - o.x0) * f.iw; let s = f.s;
     for (let v = o.x0; v <= o.x1 + 1e-9; v += o.xstep) s += line(x(v), f.H - f.B, x(v), f.H - f.B + 4) + txt(x(v), f.H - f.B + 17, String(v));
-    o.lines.forEach((l, i) => { s += path(l.d.map(([a, b]) => [x(a), f.y(b)]), C[i], 2.6); if (o.dots !== 0) s += l.d.map(([a, b]) => `<circle cx="${r1(x(a))}" cy="${r1(f.y(b))}" r="3" fill="${C[i]}"/>`).join(''); if (o.lines.length > 1) { const z = l.d[l.d.length - 1]; s += txt(x(z[0]) - 4, f.y(z[1]) - 8, l.n, { a: 'end', b: 1, c: C[i] }); } });
+    o.lines.forEach((l, i) => { s += path(l.d.map(([a, b]) => [x(a), f.y(b)]), C[i], 2.6); if (o.dots !== 0) s += l.d.map(([a, b]) => `<circle cx="${r1(x(a))}" cy="${r1(f.y(b))}" r="3" fill="${C[i]}"/>`).join(''); if (o.lines.length > 1) { const z = l.d[l.d.length - 1]; const y = l.d[l.d.length - 2], dn = z[1] < y[1]; s += txt(x(z[0]) - 4, f.y(dn ? Math.max(y[1], z[1]) : z[1]) - 8, l.n, { a: 'end', b: 1, c: C[i] }); } });
     return svg(f.W, f.H, `Line graph. ${o.yl} against ${o.xl}`, s);
   };
 
