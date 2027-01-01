@@ -81,7 +81,7 @@
     return String(s).replace(MARK, (m, b, k, kind, val, lab, why) => {
       if (b) return `<b>${G.T(b)}</b>`;
       if (k) { const [show, key] = k.split('|'); return `<button type="button" class="kw" data-w="${G.esc((key || show).toLowerCase())}">${show}</button>`; }
-      return `<button type="button" class="n k-${kind}" data-k="${kind}" data-v="${G.esc(val)}" data-l="${G.esc(lab)}"${why ? ` data-why="${G.esc(why)}"` : ''}><b>${val}</b>${lab ? `<i>${lab}</i>` : ''}</button>`;
+      return `<b class="nv">${val}</b>${lab ? ' ' + lab : ''}`;
     }).replace(/(<\/button>(?:<\/b>)?)([,.:;!?’”)])/g, '$1&#8288;$2');
   };
   /* the same words and numbers, for use inside a button (nothing in it can be tapped by itself) */

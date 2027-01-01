@@ -2,32 +2,33 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '435ffabdb048acec',
+  'index.html': '04eb5f5c575fedc0',
   'manifest.webmanifest': 'e8c51accc9a05a2a',
   'icons/icon-180.png': 'ab299e9bc0ee0538',
   'css/fonts.css': '68f8e478b218bd0d',
   'css/theme.css': 'ee46f823408a1204',
   'css/geo.css': 'df779271ddcb774c',
-  'css/more.css': '4c43b3b52e4334c5',
+  'css/more.css': '0dca32c919e2c965',
   'js/maths.js': '7a1ba728aa874517',
-  'js/core.js': '0e05fd7ad87b5317',
+  'js/core.js': '6c1521f3ae26a051',
   'js/look.js': '94ce85633ebf5c36',
   'js/sound.js': '357e0bb020bc20b5',
-  'js/figs.js': 'e3f72c6dfed1994e',
+  'js/figs.js': '65974ef91a544e88',
   'js/pics.js': '97137c5130816e5a',
   'content/maps.js': 'f6897f0ae8d531e8',
   'js/geo.js': 'c514dab4e18850a0',
-  'content/topics.js': 'bb8b66588f8230b4',
-  'content/places.js': 'cec0ec741caa8d86',
-  'content/skills.js': 'ecd4dacdce045e2a',
-  'js/bank.js': '81e48f81e51f4bde',
-  'content/quick.js': 'dcbdf408aa64d966',
-  'content/written.js': '3f656081ed06e979',
+  'content/topics.js': 'af3c03e7b3523c22',
+  'content/places.js': '8d1b83d62f461495',
+  'content/skills.js': 'd2a8ee691c3b6ff8',
+  'js/bank.js': '8ccc507d81f6d162',
+  'content/quick.js': 'fb994aeec8c94bf6',
+  'content/written.js': '199198cb2bc8c63b',
   'content/words.js': 'a55533711e50a848',
   'content/cards.js': 'ef300634defe8522',
   'content/methods.js': 'c5631910661e3fcd',
+  'js/hand.js': '2638eb49cf6974d3',
   'js/ink.js': '391d48ae81308a95',
-  'js/ui.js': '9e03c45cab2de299',
+  'js/ui.js': '68e5dca201defbc1',
   'js/write.js': '15a67c57ff96e163',
   'js/learn.js': '7f01657cb3e343c1',
   'js/games.js': 'c3c49c6144c98ba7',
@@ -43,7 +44,7 @@ const FILES = {
   'icons/icon-192.png': '67c604791ec9f8f0',
   'icons/icon-512.png': 'ecf5c867f8327711'
 };
-const VERSION = 'a7497502e6';
+const VERSION = 'c78914be99';
 /* BizQuest shares this web address. Only caches that start with this name are ever opened or cleared */
 const PRE = 'geoquest-files-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

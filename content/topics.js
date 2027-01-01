@@ -18,7 +18,7 @@
     { id: 'resources', paper: 2, mock: 1, name: 'Resources and water', subs: {} },
     { id: 'fieldwork', paper: 3, mock: 1, name: 'Fieldwork', subs: { unseen: 'Unseen fieldwork', mine: 'My fieldwork' } },
     { id: 'issue', paper: 3, mock: 0, name: 'Issue evaluation', subs: {} },
-    { id: 'skills', paper: 0, mock: 1, name: 'Skills', subs: { maps: 'Maps', graphs: 'Graphs', datamaps: 'Maps that show data', numbers: 'Numbers' } }
+    { id: 'skills', paper: 0, mock: 1, name: 'Skills', subs: { maps: 'Maps', graphs: 'Graphs', datamaps: 'Maps that show data', numbers: 'Numbers', photos: 'Photos, sketch maps and satellite images' } }
   ];
   G.topicOf = t => G.TOPICS.find(x => x.id === t);
   G.subName = (t, u) => { const x = G.topicOf(t); return x ? x.name + (u && x.subs[u] ? ': ' + x.subs[u].charAt(0).toLowerCase() + x.subs[u].slice(1) : '') : ''; };

@@ -27,7 +27,7 @@ Checked in December 2026 and January 2027. Some pages could only be read as sear
 **Epping Forest**: [City of London](https://www.cityoflondon.gov.uk/assets/Green-Spaces/Epping-Forest/epping-forest-annual-review-2024.pdf), [Hutton Institute](https://www.hutton.ac.uk/sites/default/files/files/Epping_PuRpOsE_casestudyv2.pdf), Epping Forest Heritage Trust, [Internet Geography](https://www.internetgeography.net/topics/epping-forest-case-study/)*.
 
 **Malaysia**
-- Forest cover: sources say 55% to 70%, so the card says “more than half”. About 8.6% lost from 1990 to 2010 is from **one source only** (Wikipedia).
+- Forest cover: sources say 55% to 70%, so the card says “more than half”. A figure for how much was lost was taken out, because the sources don't agree.
 - Palm oil, second largest producer, about 5.6 million hectares: Malaysian Palm Oil Board, [Statista](https://www.statista.com/study/63749/palm-oil-industry-in-malaysia).
 - Bakun Dam, 2,400 MW, 700 km², about 10,000 people moved: [National Geographic](https://www.nationalgeographic.com/science/article/130227-malaysia-score-megadam-project), [Hydropower assessment](https://www.hs-alliance.org/published-assessments/bakun), [Al Jazeera](https://www.aljazeera.com/amp/features/2014/10/1/drowning-the-dreams-of-indigenous-malaysians).
 - Selective logging since 1978: [ITTO](https://www.itto.int/files/user/cites/malaysia/TECHNICAL%20REPORT%20ACTIVITY%203%20-%20COMPONENT%202.pdf) and Malaysian forestry pages.
@@ -40,7 +40,7 @@ Checked in December 2026 and January 2027. Some pages could only be read as sear
 
 **Swanage Bay**: [Dorset Council](https://www.dorsetcouncil.gov.uk/documents/35024/282053/Swanage+BMP+2020_FINAL_2020-08-25-min.pdf/6749c9a9-51ca-26eb-77ca-f0e1eea93a8e), [Two Bays](https://www.twobays.net/swanage_beach_replenishment.htm)*, [RGS](https://www.rgs.org/media/5zkhwcbe/swanagecoastalmanagementnewspaperextracts.pdf). Cost: most say £2.2 million, one says £5 million. Sand every 20 years: 40,000 m³ or 90,000 m³.
 
-**Studland Bay**: [National Trust](https://www.nationaltrust.org.uk/visit/dorset/studland-bay/coastal-erosion-at-studland-bay)*, [Swanage News](https://www.swanage.news/sea-defences-to-be-removed-from-studlands-middle-beach/), [RGS](https://www.rgs.org/schools/resources-for-schools/jurassic-coast-of-dorset-and-east-devon/studland/). The 4 metres lost in Storm Ciarán is from **one news story**.
+**Studland Bay**: [National Trust](https://www.nationaltrust.org.uk/visit/dorset/studland-bay/coastal-erosion-at-studland-bay)*, [Swanage News](https://www.swanage.news/sea-defences-to-be-removed-from-studlands-middle-beach/), [RGS](https://www.rgs.org/schools/resources-for-schools/jurassic-coast-of-dorset-and-east-devon/studland/). Storm Ciarán's damage is described without a number of metres, because reports disagree.
 
 ## Rivers
 

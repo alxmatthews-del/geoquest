@@ -63,9 +63,12 @@ Anything marked *not yet* is hidden in the game.
 | Mean, median, mode, modal class, range, quartiles, percentage, percentage change, ratio | Practise: Numbers |
 | Line of best fit, reading between points, extending a line, anomalies | Practise: Graphs |
 | Numbers that mislead, number and word data | Practise: Numbers |
-| Photos, sketch maps, satellite images | Real figures in Past Papers. *Own questions not yet* |
-| Cumulative frequency, percentiles | *not yet* |
-| Completing a graph or map with a pencil | Past Papers: “Write on the real page”. *Own questions not yet* |
+| Photos (landforms, foreground and background, evidence, direction, limits) | Practise: Photos, sketch maps and satellite images |
+| Sketch maps, labels and annotations | Practise: Photos, sketch maps and satellite images |
+| Satellite images, changed colours, GIS | Practise: Photos, sketch maps and satellite images |
+| Cumulative frequency, percentiles | Practise: Numbers |
+| Finishing a bar chart, line graph, scatter graph, line of best fit, pie chart or shaded map | Practise: Graphs, Maps that show data. Done by dragging |
+| Pencil on a real page | Past Papers: “Write on the real page” |
 
 ## Exam practice
 

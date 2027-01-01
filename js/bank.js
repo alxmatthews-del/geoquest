@@ -10,9 +10,9 @@
   G.ids = f => Object.keys(META).filter(id => { const m = META[id]; return (!f.t || m.t === f.t) && (!f.u || m.u === f.u) && (!f.m || m.m === f.m) && (!f.lv || !f.lv.length || f.lv.includes(m.lv)) && (f.t || G.S.mock[m.t]); });
   G.builtTopics = () => G.TOPICS.filter(t => Object.values(META).some(m => m.t === t.id));
   /* is this answer right? val is the number typed, or the place of the option tapped */
-  G.mark = (q, val) => q.kind === 'mc' ? !!(q.opts[val] && q.opts[val][2]) : Math.abs(val - q.ans) <= (q.tol || 0) + 1e-6;
+  G.mark = (q, val) => q.hand ? G.hand.mark(q, val) : q.kind === 'mc' ? !!(q.opts[val] && q.opts[val][2]) : Math.abs(val - q.ans) <= (q.tol || 0) + 1e-6;
   /* what went wrong, why it seems right, and what to change */
-  G.whyWrong = (q, val) => { if (q.kind === 'mc') return { did: q.opts[val][1], fix: '' }; const w = (q.wrong || []).find(x => Math.abs(x[0] - val) <= Math.max(.06, (q.tol || 0) / 2)); return w ? { did: w[1], fix: w[2] } : { did: 'That’s not the number.', fix: q.hint }; };
+  G.whyWrong = (q, val) => { if (q.hand) return G.hand.why(q, val); if (q.kind === 'mc') return { did: q.opts[val][1], fix: '' }; const w = (q.wrong || []).find(x => Math.abs(x[0] - val) <= Math.max(.06, (q.tol || 0) / 2)); return w ? { did: w[1], fix: w[2] } : { did: 'That’s not the number.', fix: q.hint }; };
   /* a question I got wrong comes back in this set, then after 1, 3 and 7 days */
   const GAP = [1, 3, 7];
   G.logAnswer = (q, ok, val, helped, more) => {

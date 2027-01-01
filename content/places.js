@@ -22,7 +22,7 @@
     r: ['Pollarding: cutting branches above head height keeps old trees alive for longer.', 'Cattle graze in some parts, which keeps open grass for wild flowers.'],
     use: ['How producers, consumers and decomposers depend on each other', 'What happens when one part changes'] });
   add('malaysia', { name: 'Malaysia', t: 'rainforests', who: 'Tropical rainforest', where: 'South-east Asia: the Malay Peninsula and part of Borneo', when: 'Large-scale clearing since the 1900s', pic: 'malaysia', heads: ['Why forest is cut', 'Impacts', 'Managing it sustainably'],
-    f: [['Forest left', 'More than half of the land'], ['Forest lost', 'About 8.6% between 1990 and 2010'], ['Palm oil', 'The second largest producer in the world'], ['Palm oil land', 'About 5.6 million hectares'], ['Bakun Dam flooded', 'About 700 km² of land in Sarawak'], ['Bakun Dam power', 'About 2,400 megawatts'], ['People moved for the dam', 'About 10,000']],
+    f: [['Forest left', 'More than half of the land'], ['Palm oil', 'The second largest producer in the world'], ['Palm oil land', 'About 5.6 million hectares'], ['Bakun Dam flooded', 'About 700 km² of land in Sarawak'], ['Bakun Dam power', 'About 2,400 megawatts'], ['People moved for the dam', 'About 10,000']],
     c: ['Commercial farming: forest is cleared for oil palm.', 'Logging: hardwood trees are cut and sold.', 'Energy: the Bakun Dam flooded about 700 km² to make electricity.', 'Roads for logging open up new areas of forest.'],
     e: ['Economic: jobs and money from palm oil, wood and electricity.', 'Soil erosion: with no roots to hold it, rain washes soil away.', 'Climate change: fewer trees take in carbon dioxide.', 'Wildlife such as the orangutan loses its home.'],
     r: ['Selective logging: since 1978 only some trees are cut, so the forest can grow back.', 'National parks such as Taman Negara protect the forest and bring money from visitors.'],
@@ -46,7 +46,7 @@
     r: ['The groynes trap sand, so less reaches the north end of the bay.', 'Sand washes away, so more must be paid for later.'],
     use: ['A coastal management scheme in the UK', 'Comparing with Studland Bay'] });
   add('studland', { name: 'Studland Bay', t: 'coasts', who: 'Coast left to change naturally', where: 'Studland, Dorset, just north of Swanage', when: 'Old defences taken away in 2025', pic: 'studland', heads: ['Why this plan', 'Good points', 'Problems'],
-    f: [['Who looks after it', 'The National Trust'], ['Plan', 'Let the coast change naturally'], ['Beach length', 'About 4 km, with sand dunes behind'], ['Visitors', 'Up to about 25,000 on a busy summer day'], ['Storm Ciarán, 2023', 'Up to 4 metres of cliff lost in one night'], ['Defences', 'Removed at Middle Beach in 2025']],
+    f: [['Who looks after it', 'The National Trust'], ['Plan', 'Let the coast change naturally'], ['Beach length', 'About 4 km, with sand dunes behind'], ['Visitors', 'Up to about 25,000 on a busy summer day'], ['Storm Ciarán, 2023', 'Beach huts destroyed. Cliffs and sand dunes worn back'], ['Defences', 'Removed at Middle Beach in 2025']],
     c: ['Few buildings are at risk, so big defences cost more than they save.', 'Groynes would not stop the worst storms from the east.'],
     e: ['Environmental: dunes and heath stay natural for wildlife.', 'Economic: no new sea walls to build or repair.'],
     r: ['Land is lost, so paths and beach buildings have to move back.', 'Beach huts were in danger, so they could not stay where they were.'],

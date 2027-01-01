@@ -38,3 +38,5 @@ body.wkside{padding-right:44vw}body.wklow{padding-bottom:48vh}body.wkside .qwrap
 body.exam{overflow:hidden}.exm{position:fixed;inset:0;max-width:none;padding:var(--st) var(--sr) var(--sb) var(--sl);display:flex;flex-direction:column;gap:0;background:var(--paper);z-index:5}.xtop{display:flex;align-items:center;gap:8px;padding:6px 8px;flex-wrap:wrap}.xtop span{flex:1;min-width:150px;font-size:.85rem;color:var(--sub)}.xtop .btn{width:auto;padding:8px 14px;min-height:46px}.exm .wrh{flex:1;min-height:0}
 #pop{z-index:40}
 @media(max-width:360px){.ask small{white-space:normal}}
+.handy{touch-action:none;cursor:grab}.nudge{display:flex;flex-wrap:wrap;gap:8px}
+.nv{white-space:nowrap}
