@@ -89,6 +89,9 @@
     mast: ['Mast', () => `<path d="M-6 9 0-9 6 9M-4 3h8M-2.500-2h5" fill="none" stroke="var(--ink)" stroke-width="2"/>`],
     school: ['School', () => `<rect x="-10" y="-5" width="20" height="13" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.500"/><path d="M0-13h7v4H0z" fill="${C[1]}"/><path d="M0-5v-8" stroke="var(--ink)" stroke-width="1.6"/>`]
   };
+  /* lines that join places with the same number, and a point between two of them */
+  F.iso = o => { const E = o.v.map((n, k) => [150 - k * 36, 92 - k * 22]), a = -.55; const m = (E[o.i][0] + (E[o.i + 1] || [0, 0])[0]) / 2, q = (E[o.i][1] + (E[o.i + 1] || [0, 0])[1]) / 2, x = 180 + m * Math.cos(a), y = 106 + q * Math.sin(a); return svg(360, 212, 'Isoline map. Lines join places with the same noise level', `<rect x="4" y="4" width="352" height="204" rx="8" fill="var(--card)"/>` + E.map(([rx, ry], k) => `<ellipse cx="180" cy="106" rx="${rx}" ry="${ry}" fill="${C[1]}" fill-opacity=".1" stroke="${C[1]}" stroke-width="2"/><rect x="164" y="${106 + ry - 9}" width="32" height="18" rx="4" fill="var(--card)"/>` + txt(180, 106 + ry + 5, String(o.v[k]), { b: 1 })).join('') + `<circle cx="${r1(x)}" cy="${r1(y)}" r="5" fill="var(--ink)"/>` + txt(x + 13, y + 5, 'P', { b: 1, s: 15 })); };
+  F.dispersion = o => { const f = frame(o), w = f.iw / o.S.length; return svg(f.W, f.H, `Dispersion graph. ${o.yl} at each ${o.xl}`, f.s + o.S.map((k, i) => { const x = f.L + w * (i + .5); return txt(x, f.H - f.B + 17, k, { b: 1 }) + o.d[i].map(v => `<circle cx="${r1(x)}" cy="${r1(f.y(v))}" r="4.2" fill="${C[0]}" stroke="var(--ink)" stroke-width="1"/>`).join(''); }).join('')); };
   F.SYM = SYM;
   /* o: e, n (numbers of the bottom-left lines), cols, rows, things [[kind, x, y, name]], hills [{x, y, top, step, r}], river [[x, y]], road, line [A, B] */
   F.map = o => {

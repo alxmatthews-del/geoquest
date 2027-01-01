@@ -26,8 +26,8 @@
     catch (e) { G.canStore = false; }
   };
   const sumOf = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
-  /* what old screens looked like stays on this device: it would make the save code very long */
-  const noPic = (k, v) => k === 'hh' ? undefined : v;
+  /* what old screens looked like, and my answers about my own fieldwork, stay on this device */
+  const noPic = (k, v) => k === 'hh' || k === 'own' ? undefined : v;
   G.exportCode = () => { const j = unescape(encodeURIComponent(JSON.stringify(G.S, noPic))); const b = btoa(j); return 'GEO1-' + sumOf(b) + '-' + b; };
   G.importCode = code => {
     /* spaces, quotes or other words copied with it do not matter */

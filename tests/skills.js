@@ -22,7 +22,9 @@ const LONG = {
   choro: v => 'Area ' + Object.keys(v).find(a => v[a] === peel(Object.values(v), 1)), dotmap: ([v]) => v, desire: v => 'Area ' + Object.keys(v).find(a => v[a] === peel(Object.values(v), 1)), flowmap: v => peel(Object.values(v), 1), propmap: v => peel(Object.values(v), 1),
   grid4: ([x, y]) => String(x).split('.')[0] + String(y).split('.')[0], grid6: ([x, y]) => x.toFixed(1).replace('.', '') + y.toFixed(1).replace('.', ''),
   direction: ([a, b, c, d]) => { const s = (d > b + .1 ? 'north' : d < b - .1 ? 'south' : ''), t = (c > a + .1 ? 'east' : c < a - .1 ? 'west' : ''), w = s && t ? s + '-' + t : s || t; return w[0].toUpperCase() + w.slice(1); },
-  distance: ([x, y]) => Math.sqrt(x * x + y * y), contour: ([b, s, i]) => { let h = b; while (i--) h += s; return h; }, section: null, steep: s => s ? 'A steep slope' : 'A gentle slope', latlong: ([a, n, b, e]) => `${a}°${n}, ${b}°${e}`
+  distance: ([x, y]) => Math.sqrt(x * x + y * y), contour: ([b, s, i]) => { let h = b; while (i--) h += s; return h; }, section: null, steep: s => s ? 'A steep slope' : 'A gentle slope', latlong: ([a, n, b, e]) => `${a}°${n}, ${b}°${e}`,
+  gradient: ([a, b, d]) => { let n = 0, up = a; while (up < b) { up++; n++; } let k = 0; while (d >= n) { d -= n; k++; } return k; }, curve: ([c, k]) => { let t = 0; for (let i = 0; i < c; i++) t += k; return t; }, isoline: ([b, s, i]) => { let lo = b; while (i--) lo += s; return `Between ${lo} and ${lo + s}`; },
+  dispersion: ([d, i]) => peel(d[i], 1) - peel(d[i], 0), extend: ([k, c, x]) => { let y = c; for (let i = 0; i < x; i++) y += k; return y; }, datatype: ([t]) => /\d|depth/i.test(t) ? 'Quantitative data' : 'Qualitative data', mislead: ([a, b]) => b - a < 10 ? 'The actual numbers are very small' : ''
 };
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); let bad = 0, n = 0; p.on('pageerror', e => { bad++; console.log('BAD  crash: ' + e.message); });

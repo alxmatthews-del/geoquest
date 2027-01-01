@@ -15,9 +15,9 @@
   G.whyWrong = (q, val) => { if (q.kind === 'mc') return { did: q.opts[val][1], fix: '' }; const w = (q.wrong || []).find(x => Math.abs(x[0] - val) <= Math.max(.06, (q.tol || 0) / 2)); return w ? { did: w[1], fix: w[2] } : { did: 'That’s not the number.', fix: q.hint }; };
   /* a question I got wrong comes back in this set, then after 1, 3 and 7 days */
   const GAP = [1, 3, 7];
-  G.logAnswer = (q, ok, val, helped) => {
+  G.logAnswer = (q, ok, val, helped, more) => {
     const L = G.S.prac.log, e = L[q.id] = L[q.id] || { tries: [], step: -1, due: 0 }, d = G.day();
-    e.tries.push({ s: q.seed, v: val, ok: ok ? 1 : 0, h: helped ? 1 : 0, d }); if (e.tries.length > 6) e.tries.splice(1, 1);
+    e.tries.push(Object.assign({ s: q.seed, v: val, ok: ok ? 1 : 0, h: helped ? 1 : 0, d }, more)); if (e.tries.length > 6) e.tries.splice(1, 1);
     if (!ok) { e.step = 0; e.due = d + GAP[0]; } else if (e.step >= 0 && d >= e.due) { e.step++; if (e.step >= GAP.length) { e.step = -1; e.due = 0; } else e.due = d + GAP[e.step]; }
     G.S.prac.n++; G.save();
   };

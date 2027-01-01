@@ -4,5 +4,5 @@
 cd "$(dirname "$0")/.." || exit 1
 T=$(mktemp -d); export BIZ="$1"
 CHECK=1 node tests/app-files.js || exit 1
-printf '%s\n' skills iphone small ipad laptop flow next | xargs -P "${JOBS:-4}" -I{} sh -c 'if [ {} = skills ]; then node tests/skills.js; else PART={} node tests/play.js; fi > '"$T"'/{} 2>&1; echo $? > '"$T"'/{}.code'
-bad=0; for p in skills iphone small ipad laptop flow next; do if [ "$(cat "$T/$p.code")" = 0 ]; then echo "ok   $p: $(tail -1 "$T/$p")"; else bad=1; echo "BAD  $p"; grep -A3 BAD "$T/$p"; fi; done; rm -r "$T"; exit $bad
+printf '%s\n' skills iphone small ipad laptop flow games papers next | xargs -P "${JOBS:-4}" -I{} sh -c 'if [ {} = skills ]; then node tests/skills.js; else PART={} node tests/play.js; fi > '"$T"'/{} 2>&1; echo $? > '"$T"'/{}.code'
+bad=0; for p in skills iphone small ipad laptop flow games papers next; do if [ "$(cat "$T/$p.code")" = 0 ]; then echo "ok   $p: $(tail -1 "$T/$p")"; else bad=1; echo "BAD  $p"; grep -A3 BAD "$T/$p"; fi; done; rm -r "$T"; exit $bad

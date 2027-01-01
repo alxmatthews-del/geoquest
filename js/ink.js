@@ -31,13 +31,13 @@
   function tail(g, v) { const n = v.length / 3, a = (n - 1) * 3; g.lineWidth = wide(v[a + 2]); g.beginPath(); if (n === 1) { g.arc(v[0], v[1], wide(v[2]) * .62, 0, 7); g.fill(); return; } g.moveTo((v[a - 3] + v[a]) / 2, (v[a - 2] + v[a + 1]) / 2); g.lineTo(v[a], v[a + 1]); g.stroke(); }
   function band(g, v) { g.lineWidth = HW; g.beginPath(); g.moveTo(v[0], v[1]); if (v.length < 6) g.lineTo(v[0] + .1, v[1]); for (let a = 3; a < v.length; a += 3) g.quadraticCurveTo(v[a - 3], v[a - 2], (v[a - 3] + v[a]) / 2, (v[a - 2] + v[a + 1]) / 2); g.lineTo(v[v.length - 3], v[v.length - 2]); g.stroke(); }
   /* every line is saved in its own ink. On a dark page it is only shown lighter, and the highlighter goes behind the words instead of over them */
-  const DARK = { '#111111': '#ECE7DA', '#1546C4': '#8FB6FF', '#C61F2A': '#FF8F8A', '#FFEB6B': '#6E5A00' }, tone = c => G.look.dk() ? DARK[c] || c : c;
+  let onWhite = false; const DARK = { '#111111': '#ECE7DA', '#1546C4': '#8FB6FF', '#C61F2A': '#FF8F8A', '#FFEB6B': '#6E5A00' }, dark = () => G.look.dk() && !onWhite, tone = c => dark() ? DARK[c] || c : c;
   const dress = (g, s) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = tone(s.c); };
   function stroke(g, s) { dress(g, s); if (s.t === 'h') return band(g, s.v); for (let i = 1; i < s.v.length / 3; i++) piece(g, s.v, i); tail(g, s.v); }
   I.squares = (g, w, hh) => { g.strokeStyle = G.look.dk() ? '#33495A' : '#C9D8E6'; g.lineWidth = .6; g.beginPath(); for (let x = 0; x <= w; x += CELL) { g.moveTo(x, 0); g.lineTo(x, hh); } for (let y = 0; y <= hh; y += CELL) { g.moveTo(0, y); g.lineTo(w, y); } g.stroke(); };
   const CELL = 17;
   /* put saved strokes on top of a picture of the page. box: the part of the page in the picture */
-  I.over = (c, L, scale, box) => { const g = c.getContext('2d'); g.setTransform(scale, 0, 0, scale, -box[0] * scale, -box[1] * scale); L.filter(s => s.t === 'h').forEach(s => { g.globalCompositeOperation = G.look.dk() ? 'lighten' : 'multiply'; stroke(g, s); }); g.globalCompositeOperation = 'source-over'; L.filter(s => s.t !== 'h').forEach(s => stroke(g, s)); g.setTransform(1, 0, 0, 1, 0, 0); return c; };
+  I.over = (c, L, scale, box, white) => { onWhite = !!white; const g = c.getContext('2d'); g.setTransform(scale, 0, 0, scale, -box[0] * scale, -box[1] * scale); L.filter(s => s.t === 'h').forEach(s => { g.globalCompositeOperation = dark() ? 'lighten' : 'multiply'; stroke(g, s); }); g.globalCompositeOperation = 'source-over'; L.filter(s => s.t !== 'h').forEach(s => stroke(g, s)); onWhite = false; g.setTransform(1, 0, 0, 1, 0, 0); return c; };
   I.bounds = L => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; L.forEach(s => { for (let i = 0; i < s.v.length; i += 3) { a = Math.min(a, s.v[i]); c = Math.max(c, s.v[i]); b = Math.min(b, s.v[i + 1]); d = Math.max(d, s.v[i + 1]); } }); return [a, b, c, d]; };
 
   /* ---------------- the pens ---------------- */

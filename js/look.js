@@ -5,9 +5,8 @@
   const L = G.look = {}, set = () => (G.S && G.S.set) || {}, saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const want = () => { const v = set().look || saved(); return v === 'dark' || (v !== 'light' && !!night && night.matches); };
   L.want = want; const has = () => root.classList.contains('dk');
-  /* an exam screen that should look like the real white paper: a real exam unless dark was turned on there, or any exam screen after "White page" */
-  const exam = () => { const s = $('.scr.xm', app), P = G.S && G.S.past; if (!s || !P) return null; const t = (P.sits || {})[P.cur]; return { real: !!(t && !t.chk && !t.quick && t.ph === 'do') }; };
-  const white = x => x.real ? !set().realDark : !!set().white;
+  /* real exam pages stay white, like the real paper: the maps need their true colours */
+  const exam = () => $('.scr.exm', app) ? { real: 1 } : null, white = () => true;
   /* settled first, because a new screen can ask before the browser has told us about it */
   const settle = () => { const x = exam(), on = want() && !(x && white(x)); if (on !== has()) root.classList.toggle('dk', on); return on; };
   L.dk = settle;
@@ -26,7 +25,6 @@
   const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   /* the one button that changes real pages between dark and white */
   L.btn = c => `<button type="button" class="${c} pgb" data-look="" hidden></button>`;
-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-look]'); if (!b) return; const x = exam(), s = set(); if (x && x.real) s.realDark = !s.realDark; else s.white = !s.white; G.snd('tick'); G.save(); L.sync(); });
 
   /* ---------------- settings ---------------- */
   L.pick = () => `<div class="setcol"><b>Colours</b><p>Dark is easier on your eyes at night. Auto matches your device.</p><div class="seg" role="group" aria-label="Colours">${['light', 'dark', 'auto'].map(v => `<button type="button" data-lk="${v}" class="${(set().look || 'auto') === v ? 'on' : ''}" aria-pressed="${(set().look || 'auto') === v}">${G.cap(v)}</button>`).join('')}</div></div>`;
