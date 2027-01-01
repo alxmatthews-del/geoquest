@@ -9,7 +9,7 @@
     const e = L.inland(x, z), j = hash((x * 7) | 0, (z * 7) | 0), dry = L.dryness(x, z), u = x / F, w = z / F; let c; if (y < -.02) return mul3(mix3(Z.floor, Z.deep, ss(-.1, -1.2, y)), .95 + j * .08);
     const k = M.vi(x, z), d = M.d[k], s = M.i[k], R = M.R[s]; 
     c = mix3(Z.grass, Z.lush, ss(.4, .7, L.noise(x * .25, z * .25))); c = mix3(c, Z.dry, ss(18, 26, u) * .75); c = mix3(c, Z.high, ss(1.8, 3.6, y) * .9); if (d < 7 && y - mix(R[2], M.R[M.i2[k]][2], M.w2[k]) < .36) c = mix3(c, M.fx.levee ? Z.silt : Z.lush, .55); c = mix3(c, j < .5 ? Z.desert : Z.desert2, dry);
-    const vol = Math.hypot(u - 8.3, w - 7.4); if (vol < 5.2) c = mix3(c, j < .5 ? Z.lava : Z.lava2, ss(5.2, 2.6, vol) * ss(2, 3.4, y)); if (vol < 3.4 && y > 4.9 - j * .5) { const a = Math.atan2(w - 7.4, u - 8.3); c = a > .15 && a < 1.15 ? Z.warm : Z.snow; } else if (y > 5.05 - j * .4 && u > 20) c = Z.snow;
+    const vol = Math.hypot(u - 8.3, w - 7.4); if (vol < 5.2) c = mix3(c, j < .5 ? Z.lava : Z.lava2, ss(5.2, 2.6, vol) * ss(2, 3.4, y)); if (vol < 3.4 && y > 4.9 - j * .5) { const a = Math.atan2(w - 7.4, u - 8.3); c = a > .15 && a < 1.15 ? Z.warm : Z.snow; }
     if (n[1] < .78 && vol > 2.4) c = mix3(c, j < .5 ? Z.rock : Z.rock2, ss(.78, .62, n[1])); const b = ss(14.2, 16, u) * ss(25.6, 27.4, w); if (y < .42 && e < 3.2 && n[1] > .8 && (b > .3 || e < 1.1)) c = mix3(y < .1 ? Z.wetsand : Z.sand, c, ss(.3, .42, y) * (1 - b));
     const t = (z | 0) * L.W + (x | 0); if (U.cut && U.cut.has(t)) c = mix3(c, Z.bare, .85); return mul3(c, .955 + j * .08);
   };
@@ -41,11 +41,11 @@
   const floor = (b, w, d) => { let y = -9; for (let j = 0; j <= d; j++) for (let i = 0; i <= w; i++) y = Math.max(y, M.y(b.x + i, b.z + j)); return mix(y, M.y(b.x + w / 2, b.z + d / 2), .35); };
   U.floor = b => { const [w, d] = T.size(b.k, b.r); return T.K[b.k].sea ? 0 : floor(b, w, d); };
   function thing(b, o) {
-    o = o || {}; const B = T.K[b.k], c = U.tint(b), pop = S.pops[b.i], q = pop ? Math.min(1, (S.t - pop) / .55) : 1, e = q < 1 ? 1 + Math.sin(q * 9) * .28 * (1 - q) - (1 - q) * (1 - q) * .6 : 1, lift = o.lift || 0, opt = { c, m: b.f ? 1 : 0, a: o.a, h: q < 1 ? 2 - e : 1, p: (b.i || 1) * 1.7 };
+    o = o || {}; const B = T.K[b.k], c = U.tint(b), pop = S.pops[b.i], q = pop ? Math.min(1, (S.t - pop) / .55) : 1, e = q < 1 ? 1 + Math.sin(q * 9) * .28 * (1 - q) - (1 - q) * (1 - q) * .6 : 1, lift = o.lift || 0, opt = { c, m: b.f && !(S.wait && S.wait.has(b.i)) ? 1 : 0, a: o.a, h: q < 1 ? 2 - e : 1, p: (b.i || 1) * 1.7 };
     if (B.line === 'bank') { const up = b.k === 'wall' || o.up || S.up, R = M.R; for (let s = Math.max(2, b.s - B.len / 2); s <= Math.min(R.length - 3, b.s + B.len / 2); s += 2) { const r = R[s], t = M.T[s], off = b.sd * (r[3] + .42), x = r[0] - t[1] * off, z = r[1] + t[0] * off, y = M.y(x, z), a = Math.atan2(-t[1], t[0]); if (b.k === 'wall') one('wall', x, y + lift, z, a, 1.06 * e, opt); else { one('slot', x, y + lift, z, a, 1.06, opt); if (up) one('barrier', x, y + lift, z, a, 1.06, Object.assign({}, opt, { h: typeof up === 'number' ? Math.max(.02, up) : 1 })); } } return; }
     if (B.line === 'dam') { const r = M.R[b.s], t = M.T[b.s]; one('dam', r[0], r[2] - r[4] + lift, r[1], Math.atan2(-t[0], -t[1]), e, opt); return; }
     const [w, d] = T.size(b.k, b.r), x = b.x + w / 2, z = b.z + d / 2, y = U.floor(b) + lift, r = facing(b); one(b.k, x, y, z, r, e, opt);
-    if (b.k === 'farm') one('crop', x, y, z, r, e, { c: b.f ? hx('#8A6B45') : b.silt ? hx('#F2C94F') : mix3(hx('#8FBF55'), hx('#E6C05A'), .5 + .5 * Math.sin(I.week * 1.3 + 1)), p: 1, h: b.f ? .45 : T.poor(I, b) ? .6 : 1 }); if (b.k === 'turbine') one('blades', x + Math.sin(r) * .18, y + 2.16 * e, z + Math.cos(r) * .18, r, e, { p: b.i });
+    if (b.k === 'farm') one('crop', x, y, z, r, e, { c: opt.m ? hx('#8A6B45') : b.silt ? hx('#F2C94F') : mix3(hx('#8FBF55'), hx('#E6C05A'), .5 + .5 * Math.sin(I.week * 1.3 + 1)), p: 1, h: opt.m ? .45 : T.poor(I, b) ? .6 : 1 }); if (b.k === 'turbine') one('blades', x + Math.sin(r) * .18, y + 2.16 * e, z + Math.cos(r) * .18, r, e, { p: b.i });
   }
   function statics() {
     list = {}; const cut = U.cut, cover = new Set(); I.b.forEach(b => { if (T.K[b.k].line) return; const [w, d] = T.size(b.k, b.r); for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) cover.add((b.z + j) * W + b.x + i); }); const fell = S.fell || {};
@@ -56,7 +56,7 @@
     bridges.forEach(b => one('bridge', b.x, b.y, b.z, b.r, b.w, { h: 1 / b.w }));
     /* what the rounds have left behind */
     const at = (x, z) => [x * F, M.y(x * F, z * F), z * F]; if (!I.fx.boats) [[12.9, 30.3], [12.4, 31.2], [13.6, 31.4]].forEach((p, i) => one('sandbank', p[0] * F, .03, p[1] * F, i, 1.25)); if (I.fx.levee) [[10.9, 30.4], [15, 30.9], [10.5, 31.6]].forEach((p, i) => one('mudflat', p[0] * F, .03, p[1] * F, i, 1.3)); if (!I.fx.fall) [[21.3, 11.3], [21.7, 11.5]].forEach((p, i) => one('rocks', ...at(...p), i, .7)); else one('rocks', ...at(21.6, 11), 1, .5); if (I.fx.gauge) { const r = M.R[M.gauge], t = M.T[M.gauge], o = r[3] * .8; one('gauge', r[0] - t[1] * o, r[2] - .15, r[1] + t[0] * o, 0, 1); } if (!I.fx.stream) { const r = M.S[6]; one('rocks', r[0], r[2], r[1], 0, 1); }
-    I.b.forEach(b => { if (S.hide !== b.i) thing(b); }); const g = S.ghost; if (g) thing(Object.assign({ i: -1 }, g), { lift: .12 + (G.calm() ? 0 : Math.sin(S.t * 4) * .03), a: g.ok ? 1 : .6, up: 1 });
+    I.b.forEach(b => { if (S.hide !== b.i && !(b.k === 'shack' && S.wait && S.wait.has(b.i))) thing(b); }); const g = S.ghost; if (g) thing(Object.assign({ i: -1 }, g), { lift: .12 + (G.calm() ? 0 : Math.sin(S.t * 4) * .03), a: g.ok ? 1 : .6, up: 1 });
     Object.keys(G.iart.S).forEach(k => { if (!MOVE.has(k)) E.put(k, list[k] || []); });
   }
   const MOVE = new Set(['person', 'person2', 'person3', 'boat', 'sail', 'bird', 'bird2', 'sheep', 'duck', 'heron', 'deer', 'cloud', 'storm']);
@@ -143,5 +143,8 @@
     I = isle; cv = canvas; if (!E) { E = G.igl(cv); if (!E) return false; Object.keys(G.iart.S).forEach(k => E.shape(k, G.iart.S[k])); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); E = null; cancelAnimationFrame(raf); raf = 0; U.lost && U.lost(); }); }
     U.E = E; live.p = null; S.flood = null; S.ghost = null; S.sel = null; S.pops = {}; S.show = 0; S.rainTo = S.gloomTo = S.rain = S.gloom = 0; U.land(); S.show = 1; last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); return true;
   };
+  /* the shop's picture of a building */
+  U.thumb = (k, c) => { const keep = list, b = { i: -2, k, x: 0, z: 0, r: 0, c: c || 0 }, B = T.K[k], ps = []; list = {}; const o = { c: U.tint(b), p: 1 }; if (B.line === 'bank') { for (let i = -2; i <= 2; i++) { const a = -i * .18, x = i * .52, z = -Math.cos(a) * .6 + .6; one(k === 'wall' ? 'wall' : 'slot', x, .25, z, a, 1.04, o); if (k === 'barrier') one('barrier', x, .25, z, a, 1.04, o); } } else if (B.line) one('dam', 0, .3, 0, 0, .9, o); else { one(k, 0, .1, 0, 0, 1, o); if (k === 'farm') one('crop', 0, .1, 0, 0, 1, { c: hx('#E6C05A') }); if (k === 'turbine') one('blades', 0, 2.26, .18, 0, 1, { p: .4 }); if (k === 'jetty') one('boat', .75, 0, .3, 1.2, 1.1, { c: hx('#3F86A6') }); }
+    Object.keys(list).forEach(q => list[q].forEach(v => ps.push([q, v]))); list = keep; const bg = getComputedStyle(document.body).getPropertyValue('--thumb').trim() || '#E4EFE0', r = { farm: 1.45, factory: 1.5, flats: 1.35, wetland: 1.45, park: 1.45, dam: 1.5, turbine: 1.6, wall: 1.1, barrier: 1.1, stilt: .85, view: 1.2, market: 1.05, orchard: 1.1, meadow: 1, trees: 1, cafe: .95, sawmill: .95, solar: .95, jetty: 1.05, station: .85 }[k] || .68; dirty = 1; return E.thumb(ps, r * 1.3, hx(bg)); };
   U.canvas = () => E ? cv : null; U.close = () => { cancelAnimationFrame(raf); raf = 0; }; U.live = live; U.redo = () => { dirty = 1; }; U.pop = i => { S.pops[i] = S.t; dirty = 1; }; U.fell = ts => { S.fell = S.fell || {}; ts.forEach(t => { S.fell[t] = S.t; }); dirty = 1; }; document.addEventListener('visibilitychange', () => { last = performance.now(); });
 })();

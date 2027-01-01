@@ -67,7 +67,9 @@
       if (best < 0) { if (cd[k] < 5) E[k] = at[k]; } else { to[k] = best; E[k] = cell[best] > .02 ? E[best] : -1; }
     });
     /* height of the ground anywhere */
-    M.gauge = near(R, 16.9 * F, 19.5 * F)[1]; M.y = (x, z) => { const a = clamp(x * C, 0, N - .001), b = clamp(z * C, 0, N - .001), i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * V + i; return u + v < 1 ? H[k] + (H[k + 1] - H[k]) * u + (H[k + V] - H[k]) * v : H[k + V + 1] + (H[k + V] - H[k + V + 1]) * (1 - u) + (H[k + 1] - H[k + V + 1]) * (1 - v); };
+    M.gauge = near(R, 16.9 * F, 19.5 * F)[1]; const Q = M.diag = new Uint8Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * V + i; Q[j * N + i] = Math.abs(H[k + 1] - H[k + V]) > Math.abs(H[k] - H[k + V + 1]) + .004 ? 1 : 0; }
+    /* each small square is folded along its flatter corner line, so slopes look smooth */
+    M.y = (x, z) => { const a = clamp(x * C, 0, N - .001), b = clamp(z * C, 0, N - .001), i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * V + i, h0 = H[k], h1 = H[k + 1], h2 = H[k + V], h3 = H[k + V + 1]; if (Q[j * N + i]) return u > v ? h0 + (h1 - h0) * u + (h3 - h1) * v : h0 + (h3 - h2) * u + (h2 - h0) * v; return u + v < 1 ? h0 + (h1 - h0) * u + (h2 - h0) * v : h3 + (h2 - h3) * (1 - u) + (h1 - h3) * (1 - v); };
     M.near = (x, z) => near(R, x, z); M.vi = (x, z) => clamp(Math.round(z * C), 0, N) * V + clamp(Math.round(x * C), 0, N); M.ci = (x, z) => clamp((z * C) | 0, 0, N - 1) * N + clamp((x * C) | 0, 0, N - 1);
     /* a value that changes along the river, read at any place on the land */
     M.read = (x, z, f) => { const [, a, b, w] = two(R, x, z); return mix(f(a), f(b), w); }; M.up = (x, z) => M.y(x, z) - M.read(x, z, s => R[s][2]); M.side = (x, z, s) => { const t = M.T[s], p = R[s]; return t[0] * (z - p[1]) - t[1] * (x - p[0]) > 0 ? 1 : -1; };
@@ -97,22 +99,24 @@
   const STORM = L.STORM = { sun: [], cloud: [], rain: [2, 4, 5, 3, 1], storm: [3, 7, 12, 14, 9, 4, 2], big: [4, 9, 15, 19, 15, 9, 5, 2] };
   const DT = .2, HOURS = L.HOURS = 42;
   /* o: { sur, walls: [{ s, side, len, up, top }], wet: [step numbers of wetlands], dam: step or null }. Gives the height of the river at every step, all through the storm */
+  /* how high this much extra water stands once the river is over its banks. The valley floor is nearly flat, so the water widens as it rises */
+  const SEEP = .8, KEEP = [.05, .045], RISE = .3, spread = (v, w, f) => { if (f < .01) return v / w; const v0 = w * RISE + f * RISE / 2; return v > v0 ? RISE + (v - v0) / (w + f) : (Math.sqrt(w * w + 2 * f * v / RISE) - w) * RISE / f; };
   L.storm = function (M, rain, o) {
     const R = M.R, n = R.length, PER = 4, m = Math.ceil(n / PER), sur = o.sur, NT = Math.round(HOURS / DT), lat = new Float32Array(m * (NT + 1)), time = new Float32Array(N * N);
     for (const k of M.ord) { if (M.join[k] < 0) continue; const s = sur[k], t = M.to[k]; time[k] = (t >= 0 ? time[t] + 1 / C / FAST[s] * (M.cell[k] - M.cell[t] > .12 ? .6 : 1) : 0); }
     /* each hour of rain on each small square arrives at the river later, a bit spread out */
-    for (const k of M.ord) { const e = M.join[k]; if (e < 0) continue; const r = (e / PER) | 0, c = RUN[sur[k]]; for (let h = 0; h < rain.length; h++) { const a = Math.round((h + time[k] * 1.15 + .4) / DT), sp = 5 + ((time[k] * .5 / DT) | 0), q = rain[h] * c / C / C / sp; for (let u = 0; u < sp; u++) if (a + u <= NT) lat[r * (NT + 1) + a + u] += q; } }
+    for (const k of M.ord) { const e = M.join[k]; if (e < 0) continue; const r = (e / PER) | 0, c = RUN[sur[k]]; for (let h = 0; h < rain.length; h++) { const a = Math.round((h + time[k] * 1.15 + .4) / DT), sp = 5 + ((time[k] * .5 / DT) | 0), q = rain[h] * c / C / C / sp; for (let u = 0; u < sp; u++) if (a + u <= NT) lat[r * (NT + 1) + a + u] += q; if (c < .5) { /* under trees and in wetland, rain soaks in and seeps out hours later */ const q2 = rain[h] * (.5 - c) * SEEP / C / C / 30, a2 = a + Math.round(4 / DT); for (let u = 0; u < 30; u++) if (a2 + u <= NT) lat[r * (NT + 1) + a2 + u] += q2; } } }
     const cw = [], dep = [], fp = [], kq = [], S = new Float32Array(m), base = [], y = new Float32Array(m), walls = o.walls || [], UNIT = .00042;
     for (let i = 0; i < m; i++) { const p = R[Math.min(n - 1, i * PER + 2)], a = R[Math.min(n - 1, i * PER)], b = R[Math.min(n - 1, i * PER + PER)], sl = clamp((a[2] - b[2]) / (PER * STEP), .03, .5); cw.push(p[3] * 2); dep.push(p[4]);
       let f = 0; [1, -1].forEach(sd => { const w = walls.some(w => w.up && w.side === sd && Math.abs(w.s - (i * PER + 2)) <= w.len / 2); f += w ? 0 : p[5] * .8; }); (o.wet || []).forEach(s => { if (Math.abs(s - i * PER) < 7) f += 4; }); fp.push(f); kq.push(Math.sqrt(sl) * 30); base.push(p[4] * .5); }
-    const ql = i => kq[i] * cw[i] * Math.pow(y[i], 1.67), Q0 = kq[m - 1] * .0001, hold = o.dam === null || o.dam === undefined ? -1 : (o.dam / PER) | 0; let lake = 0;
-    /* the steady flow on a dry day, so the river is never empty */
-    const dry = new Float32Array(m), q0 = new Float32Array(m); for (let i = 0; i < m; i++) { y[i] = base[i]; q0[i] = ql(i); S[i] = cw[i] * y[i]; dry[i] = q0[i] - (i ? q0[i - 1] : 0); }
-    const step = 2, lev = [], gauge = []; let out = new Float32Array(m), lakeMax = 0;
+    /* Q is the extra flow on top of a dry day. Each piece of river holds some water back: more where the flood plain is wide and free. A wall takes that room away, so more goes on downstream */
+    const hold = o.dam === null || o.dam === undefined ? -1 : (o.dam / PER) | 0, q0 = new Float32Array(m), full = new Float32Array(m), keep = new Float32Array(m), slow = new Float32Array(m), lev = [], gauge = [], step = 2, sub = 4, dt = DT / sub, gi = Math.min(m - 1, M.gauge / PER | 0); let lake = 0, lakeMax = 0;
+    for (let i = 0; i < m; i++) { q0[i] = kq[i] * cw[i] * Math.pow(base[i], 1.67); full[i] = kq[i] * cw[i] * Math.pow(dep[i], 1.67); keep[i] = Math.max(dt * 1.3, KEEP[0] + KEEP[1] * fp[i]); y[i] = base[i]; }
+    const high = (i, Q) => { const q = q0[i] + Q; return q <= full[i] ? Math.pow(q / kq[i] / cw[i], .6) : dep[i] + spread((q - full[i]) / (kq[i] * Math.pow(dep[i], .67) * .6), cw[i], fp[i]); };
     for (let t = 0; t <= NT; t++) {
-      const sub = 6; for (let u = 0; u < sub; u++) { let up = 0; for (let i = 0; i < m; i++) { let q = ql(i); q = Math.min(q, Math.max(0, S[i]) * sub / DT * .8); if (i === hold) { const cap = q0[i] * 1.5, room = 60; lake += (up + lat[i * (NT + 1) + t] * UNIT * 10 / DT) * DT / sub; const give = Math.min(lake * sub / DT, lake > room ? 99 : cap); lake -= give * DT / sub; lakeMax = Math.max(lakeMax, lake); out[i] = give; up = give; y[i] = clamp(Math.pow(give / kq[i] / cw[i], .6), .05, 2); S[i] = cw[i] * y[i]; continue; }
-        S[i] += (up + dry[i] + lat[i * (NT + 1) + t] * UNIT * 10 / DT - q) * DT / sub; if (S[i] < .01) S[i] = .01; const full = cw[i] * dep[i]; y[i] = S[i] <= full ? S[i] / cw[i] : dep[i] + (S[i] - full) / (cw[i] + fp[i] * clamp((S[i] - full) * .8 + .25, .25, 1)); out[i] = q; up = q; } }
-      if (t % step === 0) { lev.push(Float32Array.from(y)); gauge.push(out[Math.min(m - 1, M.gauge / PER | 0)]); }
+      let g = 0; for (let u = 0; u < sub; u++) { let up = 0; for (let i = 0; i < m; i++) { const r = lat[i * (NT + 1) + t] * UNIT * 10 / DT; slow[i] += (r * .35 - slow[i] / 6) * dt; const into = up + r * .65 + slow[i] / 6;
+        if (i === hold) { lake += into * dt; const give = Math.min(lake / dt, lake > 60 ? 99 : Math.min(full[i] * .35, lake / 5)); lake -= give * dt; lakeMax = Math.max(lakeMax, lake); up = give; } else { S[i] += into * dt; const q = S[i] / keep[i]; S[i] -= q * dt; up = q; } y[i] = up; if (i === gi) g = up + q0[i]; } }
+      if (t % step === 0) { lev.push(Float32Array.from(y, (q, i) => high(i, q))); gauge.push(g); }
     }
     return { lev, gauge, m, PER, hours: HOURS, lake: lakeMax, base: Float32Array.from(base), dt: DT * step };
   };
