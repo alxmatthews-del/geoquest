@@ -10,7 +10,7 @@ GeoQuest has two halves that never get in each other's way.
 | Phase | What | State |
 |---|---|---|
 | 1 | Exam practice for Paper 1, fieldwork and skills | Live |
-| 2 | My island, building, weather, floods, seven Rivers rounds | This phase |
+| 2 | My island, building, weather, floods, eight Rivers rounds | Live |
 | 3 | Exam practice for Paper 2 (live), then Paper 2 rounds | Practice live, rounds to do |
 | 4 | Rounds for Coasts, Living world, Tectonics, Fieldwork and Skills | To do |
 | 5 | Weather hazards, climate change, issue evaluation | To do |
@@ -50,7 +50,7 @@ Each rule is worked out from what is really on the island. Nothing is scripted. 
 | Build with concrete | Rain runs off fast. The river rises higher and sooner | Impermeable surfaces. Shorter lag time | One building counts as a whole street |
 | Cut trees down (sawmill, or building on them) | Quick money. Then bare soil washes into the river, and fields close by grow less | Deforestation causes soil erosion | It shows after one rainy week. Really, it can take longer |
 | Buy a flood wall | The land behind it stays dry, up to the top of the wall. Water it holds back goes downstream | Embankments and walls stop the flood plain storing water | Water can't go round the ends |
-| Put up barriers | Like a wall, but only when a flood is forecast. People keep their river view | Demountable barriers, as at Bewdley | They always go up in time if there is a warning station. Without one, they go up half the time it matters most: see below |
+| Put up barriers | Like a wall, but only when a flood is forecast. People keep their river view | Demountable barriers, as at Bewdley | They always go up in time if there is a warning station. Without one, they never go up |
 | Build a dam | It holds storm water back and lets it out slowly. A lake covers the valley behind it | Dams and reservoirs | One dam, in one narrow valley |
 | Make a wetland | Flood water spreads out there and waits | Flood storage and river restoration | |
 | Flood warning station | People move their things upstairs, so repairs cost half. I can see the flood map | Flood warnings and flood maps | |
@@ -78,48 +78,51 @@ Happiness, Money, Nature and Safety. Each one is a list of reasons that add up. 
 
 ## Buildings
 
-| Group | Building | Price | What it does | Drawback | Links to |
-|---|---|---|---|---|---|
-| Homes | Cottage | £60 | 4 people | Floods easily on low land | Flood risk |
-| Homes | House on stilts | £130 | 4 people, above the water | Costs twice as much | Living with floods |
-| Homes | Flats | £260 | 16 people | Concrete | Urban growth |
-| Jobs | Market | £110 | 5 jobs | Concrete | Services |
-| Jobs | Factory | £240 | 12 jobs | Dirty air and water | Industry |
-| Jobs | Sawmill | £90 | £30 a week from trees close by | Cuts the trees down | Deforestation |
-| Food | Farm | £70 | Food for 12 | A flood ruins the crop | Flood plains |
-| Food | Orchard | £90 | Food for 6, and trees | Makes less food | Land use |
-| Food | Fishing jetty | £100 | Food for 8 and boats | Needs clean water | Coasts |
-| Power and water | Water pump | £80 | Clean water for 16 | Stops if it floods | Water supply, Tewkesbury |
-| Power and water | Wind turbine | £210 | Power for 24 | Some people dislike the view | Renewable energy |
-| Power and water | Solar panels | £150 | Power for 12 | Makes less in rain | Renewable energy |
-| Protection | Flood wall | £160 | Protects one side of the river | Blocks the view. Sends water downstream | Hard engineering |
-| Protection | Flood barriers | £240 | Go up before a flood, then come down | Costs more | Bewdley |
-| Protection | Dam | £480 | Holds storm water back | Covers a valley with water | Hard engineering |
-| Protection | Warning station | £90 | Halves repair costs. Shows the flood map | Doesn't stop the water | Soft engineering |
-| Nature | Trees | £20 | Slow the water | Take up space | Afforestation |
-| Nature | Wetland | £100 | Stores flood water. Brings birds | Nobody can build there | River restoration |
-| Nature | Wild meadow | £30 | Rain soaks in. Brings bees | Earns no money | Biodiversity |
-| Fun | Park | £70 | Makes people happy | Takes up a lot of space | Green space |
-| Fun | River café | £110 | 3 jobs, and happier people | Must be by the river | Land use |
-| Fun | Viewpoint | £60 | Visitors pay to see it | Few visitors if nature is poor | Tourism |
+Twenty-two to buy. Some need knowledge stars first.
+
+| Group | Building | Price | Stars | What it does | Drawback | Links to |
+|---|---|---|---|---|---|---|
+| Homes | Cottage | £60 | none | 4 people | Floods easily on low land | Flood risk |
+| Homes | House on stilts | £130 | 1 | 4 people, above the water | Costs twice as much | Living with floods |
+| Homes | Flats | £260 | 3 | 16 people | Concrete | Urban growth |
+| Jobs | Market | £110 | none | 5 jobs | Concrete | Services |
+| Jobs | Factory | £240 | none | 12 jobs | Dirty air and water | Industry |
+| Jobs | Sawmill | £90 | none | £30 a week from trees close by | Cuts the trees down | Deforestation |
+| Food | Farm | £70 | none | Food for 12 | A flood ruins the crop | Flood plains |
+| Food | Orchard | £90 | none | Food for 6, and trees | Makes less food | Land use |
+| Food | Fishing jetty | £100 | none | Food for 8 and boats | Needs clean water | Coasts |
+| Power and water | Water pump | £80 | none | Clean water for 16 | Stops if it floods | Water supply, Tewkesbury |
+| Power and water | Wind turbine | £210 | 7 | Power for 24 | Some people dislike the view | Renewable energy |
+| Power and water | Solar panels | £150 | 2 | Power for 12 | Makes less in rain | Renewable energy |
+| Protection | Flood wall | £160 | none | Protects one side of the river | Blocks the view. Sends water downstream | Hard engineering |
+| Protection | Flood barriers | £240 | 10 | Go up before a flood, then come down | Costs more | Bewdley |
+| Protection | Dam | £480 | 13 | Holds storm water back | Covers a valley with water | Hard engineering |
+| Protection | Warning station | £90 | 4 | Halves repair costs. Shows the flood map | Doesn't stop the water | Soft engineering |
+| Nature | Trees | £20 | none | Slow the water | Take up space | Afforestation |
+| Nature | Wetland | £100 | 5 | Stores flood water. Brings birds | Nobody can build there | River restoration |
+| Nature | Wild meadow | £30 | none | Rain soaks in. Brings bees | Earns no money | Biodiversity |
+| Fun | Park | £70 | none | Makes people happy | Takes up a lot of space | Green space |
+| Fun | River café | £110 | none | 3 jobs, and happier people | Must be by the river | Land use |
+| Fun | Viewpoint | £60 | none | Visitors pay to see it | Few visitors if nature is poor | Tourism |
 
 ## Land
 
 Four areas. The valley and hills are open from the start. Clouds cover the rest until I have the stars: the beach (4), the west forest (8) and the desert (12).
 
-## The seven Rivers rounds
+## The eight Rivers rounds
 
-Each one: a problem on my island, animated steps, a hands-on game, 5 questions, then the island changes for good.
+Each one: a problem on my island, 7 or 8 moving steps, a hands-on game, 5 questions, then the island changes for good. All of them are open from the start, in any order. Each has 8 to 10 questions to choose from. Wrong ones come back, and come first next time.
 
 | Round | Problem on my island | Hands-on game | Real place | What changes |
 |---|---|---|---|---|
 | 1 Where rivers begin | The forest stream has dried up | Find which raindrops reach the river | River Severn | The stream runs again |
-| 2 Stones on the move | The boat is stuck on sand | Set the river's speed to move each load | River Severn | Boats can reach the river |
-| 3 The waterfall that moves | Rocks fell at the waterfall | Wear the soft rock away | River Severn | The waterfall moves back and leaves a gorge |
-| 4 The bend that moves | The river is eating the bank | Find the fast water, then cut the neck | River Severn | The bend becomes an ox-bow lake |
-| 5 Land made by floods | Mud covers the field | Drop the load in the right place | River Severn | Levées and mudflats appear |
-| 6 Too much water | The river rises faster than before | Change the land and watch the hydrograph | Tewkesbury | The river gauge and warning station |
-| 7 Who stays dry? | The town wants protection | Spend a budget and check downstream | Bewdley | One set of barriers, free |
+| 2 From hills to sea | Where should the path go? | Say which part of the river each valley is from | River Severn | Signs appear along the river |
+| 3 Stones on the move | The boat is stuck on sand | Set the river's speed to move each load | River Severn | Boats can reach the river |
+| 4 The waterfall that moves | Rocks fell at the waterfall | Wear the soft rock away | River Severn | The waterfall moves back and leaves a gorge |
+| 5 The bend that moves | The river is eating the bank | Find the fast water, then cut the neck | River Severn | The bend becomes an ox-bow lake |
+| 6 Land made by floods | Mud covers the field | Drop the load in the right place | River Severn | Levées and mudflats appear |
+| 7 Too much water | The river rises faster than before | Change the land and watch the hydrograph | Tewkesbury | The river gauge and warning station |
+| 8 Who stays dry? | The town wants protection | Spend a budget and check downstream | Bewdley | One set of barriers, free |
 
 Tewkesbury is only ever the flood example. Bewdley is only ever the management example.
 

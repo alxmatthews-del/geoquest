@@ -54,7 +54,7 @@
       if (fx.levee && p[2] < 1.1 && p[2] > .42) h += .13 * ss(p[3] + .1, p[3] + .5, d) * (1 - ss(p[3] + .7, p[3] + 1.3, d));
       h -= p[4] * (1 - ss(p[3] * .6, p[3] + .3, d)) * (s > n - 14 ? 1.2 : 1);
       const [e2, s2] = near(S, x, z), q = S[s2]; SD[k] = e2; if (d > p[3] + .2) { h = mix(Math.min(h, q[2] + e2 * .25), h, ss(.3, 1.6, e2)); h -= q[4] * (1 - ss(q[3] * .5, q[3] + .3, e2)); }
-      if (old) { const [o, s3] = near(old, x, z); OD[k] = o; if (d > p[3] + .3) h -= old[s3][4] * (1 - ss(old[s3][3] * .6, old[s3][3] + .3, o)); }
+      if (old) { const [o, s3] = near(old, x, z); OD[k] = o; if (d > p[3] + .3) { const q = old[s3], n = old.length; h = mix(h, Math.min(h, .6), ss(0, 1, (Math.min(s3, n - 1 - s3) - 3) / 5) * (1 - ss(q[3] * .5, q[3] + .35, o))); } }
       ED[k] = Math.min(d - p[3], e2 - q[3] + .05, old ? OD[k] - .5 : 9); H[k] = h;
     }
     /* which way water runs off each small square, and where it joins the river */
@@ -70,6 +70,8 @@
     M.gauge = near(R, 16.9 * F, 19.5 * F)[1]; const Q = M.diag = new Uint8Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * V + i; Q[j * N + i] = Math.abs(H[k + 1] - H[k + V]) > Math.abs(H[k] - H[k + V + 1]) + .004 ? 1 : 0; }
     /* each small square is folded along its flatter corner line, so slopes look smooth */
     M.y = (x, z) => { const a = clamp(x * C, 0, N - .001), b = clamp(z * C, 0, N - .001), i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * V + i, h0 = H[k], h1 = H[k + 1], h2 = H[k + V], h3 = H[k + V + 1]; if (Q[j * N + i]) return u > v ? h0 + (h1 - h0) * u + (h3 - h1) * v : h0 + (h3 - h2) * u + (h2 - h0) * v; return u + v < 1 ? h0 + (h1 - h0) * u + (h2 - h0) * v : h3 + (h2 - h3) * (1 - u) + (h1 - h3) * (1 - v); };
+    /* the second stream: its water sits just below the lower of its two banks, and always runs downhill */
+    { let top = 99; const ys = S.map((q, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, w = q[3] + .3; const c = M.y(q[0], q[1]), e = [1, -1].map(k => M.y(q[0] + nx * w * k, q[1] + nz * w * k) - .03).filter(y => i < S.length - 8 || y > c + .04); return Math.min(c + q[4] * .7, ...e); }); S.forEach((q, i) => { top = Math.min(top, (ys[Math.max(0, i - 1)] + ys[i] * 2 + ys[Math.min(ys.length - 1, i + 1)]) / 4); q[2] = Math.max(top, i > S.length - 4 ? R[near(R, q[0], q[1])[1]][2] - .3 : -9) + q[4] * .4; }); }
     M.near = (x, z) => near(R, x, z); M.vi = (x, z) => clamp(Math.round(z * C), 0, N) * V + clamp(Math.round(x * C), 0, N); M.ci = (x, z) => clamp((z * C) | 0, 0, N - 1) * N + clamp((x * C) | 0, 0, N - 1);
     /* a value that changes along the river, read at any place on the land */
     M.read = (x, z, f) => { const [, a, b, w] = two(R, x, z); return mix(f(a), f(b), w); }; M.up = (x, z) => M.y(x, z) - M.read(x, z, s => R[s][2]); M.side = (x, z, s) => { const t = M.T[s], p = R[s]; return t[0] * (z - p[1]) - t[1] * (x - p[0]) > 0 ? 1 : -1; };

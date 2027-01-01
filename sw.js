@@ -9,7 +9,7 @@ const FILES = {
   'css/theme.css': 'ee46f823408a1204',
   'css/geo.css': 'df779271ddcb774c',
   'css/more.css': '0dca32c919e2c965',
-  'css/isle.css': '46baf615f34f9362',
+  'css/isle.css': '1074f76fc54a8940',
   'js/maths.js': '7a1ba728aa874517',
   'js/core.js': '6c1521f3ae26a051',
   'js/look.js': '94ce85633ebf5c36',
@@ -41,15 +41,15 @@ const FILES = {
   'js/papers.js': '5bb05143e54eb656',
   'js/past.js': '17b023e810efad58',
   'js/plan.js': '142bf220c6f56e30',
-  'js/isle-land.js': '5e87eda758d62aba',
-  'js/isle-town.js': 'cea0f6ff907611df',
+  'js/isle-land.js': 'db55602f1db27b7d',
+  'js/isle-town.js': '51af6597842eed01',
   'js/isle-gl.js': '7083258eefa62a35',
-  'js/isle-art.js': '0ace16fdc89c6577',
-  'js/isle-view.js': 'ec362dd0e47f5a25',
-  'js/isle.js': '3a47938a662ada68',
-  'js/isle-scenes.js': '07407fb45a0ce937',
-  'content/rounds.js': '2e216fd66fe19f9e',
-  'js/isle-rounds.js': 'e5ce0f7e771ef9d4',
+  'js/isle-art.js': '53eeef2940b745f2',
+  'js/isle-view.js': 'de1a518adc5133b4',
+  'js/isle.js': '3390117ebd4d3b89',
+  'js/isle-scenes.js': '5562eed6330dc896',
+  'content/rounds.js': '4a51863556e2282c',
+  'js/isle-rounds.js': '51ab46c5907c925d',
   'js/start.js': '5c5cc24e41117663',
   'js/app.js': '1c8f0c6a4f1775d3',
   'lib/pdf.min.js': '978fd1b2d134a98e',
@@ -57,7 +57,7 @@ const FILES = {
   'icons/icon-192.png': '67c604791ec9f8f0',
   'icons/icon-512.png': 'ecf5c867f8327711'
 };
-const VERSION = '885a2f6bf1';
+const VERSION = 'b4f0965b7c';
 /* BizQuest shares this web address. Only caches that start with this name are ever opened or cleared */
 const PRE = 'geoquest-files-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

@@ -89,6 +89,7 @@
   const puff = (b, k) => { puff1(b, 0, 0, 0, 1, .72, .8, k); puff1(b, .85, -.02, .15, .66, .5, .58, k); puff1(b, -.85, -.02, .1, .6, .44, .55, k); }
   def('cloud', b => puff(b, [1.05, 1.05, 1.07])); def('storm', b => puff(b, [.52, .56, .64]));
   /* small things the island keeps where they belong */
+  def('sign', b => { b.box(0, .34, 0, .07, .68, .07, '#7A5636'); b.box(.1, .58, .01, .46, .17, .05, '#F2E3BF'); b.box(-.04, .36, .01, .4, .15, .05, '#E8683C'); });
   def('sandbank', b => { b.ball(0, -.02, 0, .7, .09, .36, 'sand', 3, 0, .2); b.ball(.55, -.03, .2, .4, .07, .25, 'sand', 5, 0, .2); }); def('mudflat', b => { b.ball(0, -.03, 0, .8, .07, .4, '#A08468', 2, 0, .2); b.ball(.6, -.03, .25, .45, .06, .3, '#947A60', 5, 0, .2); });
   def('bridge', b => { for (let i = 0; i < 9; i++) { const a = (i - 4) / 4, y = .1 + .16 * (1 - a * a); b.box(a * .95, y, 0, .22, .03, .36, i % 2 ? 'plank' : 'wood'); } [-.17, .17].forEach(z => { for (let i = 0; i < 5; i++) { const a = (i - 2) / 2, y = .1 + .16 * (1 - a * a); b.box(a * .95, y - .2, z, .035, .36, .035, 'deep'); } for (let i = 0; i < 8; i++) { const a = (i - 3.5) / 4, y = .1 + .16 * (1 - a * a); b.box(a * .95, y + .13, z, .25, .022, .02, 'plank'); } }); });
   def('gauge', b => { b.box(0, -.5, 0, .09, 1.4, .05, 'white'); for (let i = 0; i < 7; i++) b.box(0, -.3 + i * .17, .01, .095, .05, .05, i < 5 ? 'black' : 'red'); });

@@ -1,6 +1,6 @@
 # What the course needs, and where it is
 
-AQA GCSE Geography (8035). **Learn** = learning cards. **Practise** = GeoQuest questions. **Draw** = Draw it. **Place** = case study card.
+AQA GCSE Geography (8035). **Learn** = learning cards. **Practise** = GeoQuest questions. **Draw** = Draw it. **Place** = case study card. **Island** = a round on My island.
 Anything marked *not yet* is hidden in the game.
 
 ## Paper 1: the physical environment
@@ -29,13 +29,13 @@ Anything marked *not yet* is hidden in the game.
 | Beaches, dunes, spits, bars | Learn, Practise, Draw (spit) |
 | Hard and soft engineering, managed retreat, costs and benefits | Learn, Practise |
 | A UK coastal scheme | Place: Swanage Bay, with Studland Bay to compare |
-| Long and cross profile, Bradshaw Model | Learn, Practise, Draw |
-| Drainage basins | Learn, Practise, Draw |
-| River erosion, transport, deposition | Learn, Practise |
-| Waterfalls, gorges, interlocking spurs, meanders, ox-bow lakes, levées, flood plains, estuaries | Learn, Practise, Draw, Place: River Severn |
-| Flood risk, hydrographs | Learn, Practise, Draw, Place: Tewkesbury |
-| River hard and soft engineering | Learn, Practise |
-| A UK flood scheme | Place: Bewdley |
+| Long and cross profile, Bradshaw Model | Learn, Practise, Draw, Island: From hills to sea (profiles) |
+| Drainage basins | Learn, Practise, Draw, Island: Where rivers begin |
+| River erosion, transport, deposition | Learn, Practise, Island: Stones on the move, The waterfall that moves, From hills to sea |
+| Waterfalls, gorges, interlocking spurs, meanders, ox-bow lakes, levées, flood plains, estuaries | Learn, Practise, Draw, Place: River Severn, Island: The waterfall that moves, From hills to sea, The bend that moves, Land made by floods |
+| Flood risk, hydrographs | Learn, Practise, Draw, Place: Tewkesbury, Island: Too much water, and every storm |
+| River hard and soft engineering | Learn, Practise, Island: Who stays dry?, and the Protection shop |
+| A UK flood scheme | Place: Bewdley, Island: Who stays dry? |
 | Glacial landscapes, cold environments | Not taken by this school. Left out on purpose |
 
 ## Paper 2: the human environment

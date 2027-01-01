@@ -108,6 +108,12 @@ Checked in December 2026 and January 2027. Some pages could only be read as sear
 
 The list of topics, the command words and how marks are given come from AQA's own specification, papers and mark schemes for 8035. No real question, figure or mark scheme is in this project.
 
+## My island
+
+The real facts in the Rivers rounds are only about the River Severn, Tewkesbury and Bewdley. They are the same facts as on the case study cards, so their sources are above. How rivers work follows AQA’s specification, checked with [BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zq2b9qt/revision/1) and [Internet Geography](https://www.internetgeography.net/topics/what-are-river-processes/).
+
+The island is made up. So are its prices, its people, the speed of its rivers and every number on it.
+
 ## Made up
 
 Every place called “a town”, “River A” or a letter is made up, and so is its data. Maps and diagrams are drawn by the game.
