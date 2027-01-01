@@ -2,14 +2,14 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '3d06b6e873076f3a',
+  'index.html': '3b73ae9a44e96cb4',
   'manifest.webmanifest': 'e8c51accc9a05a2a',
   'icons/icon-180.png': 'ab299e9bc0ee0538',
   'css/fonts.css': '68f8e478b218bd0d',
   'css/theme.css': 'ee46f823408a1204',
   'css/geo.css': 'df779271ddcb774c',
   'css/more.css': '0dca32c919e2c965',
-  'css/isle.css': 'eb9ed87e6485e7a3',
+  'css/isle.css': '46baf615f34f9362',
   'js/maths.js': '7a1ba728aa874517',
   'js/core.js': '6c1521f3ae26a051',
   'js/look.js': '94ce85633ebf5c36',
@@ -45,8 +45,11 @@ const FILES = {
   'js/isle-town.js': 'cea0f6ff907611df',
   'js/isle-gl.js': '7083258eefa62a35',
   'js/isle-art.js': '0ace16fdc89c6577',
-  'js/isle-view.js': '85179bc66546a2ec',
-  'js/isle.js': 'cc66fc155bb9f1f6',
+  'js/isle-view.js': 'ec362dd0e47f5a25',
+  'js/isle.js': '3a47938a662ada68',
+  'js/isle-scenes.js': '07407fb45a0ce937',
+  'content/rounds.js': '2e216fd66fe19f9e',
+  'js/isle-rounds.js': 'e5ce0f7e771ef9d4',
   'js/start.js': '5c5cc24e41117663',
   'js/app.js': '1c8f0c6a4f1775d3',
   'lib/pdf.min.js': '978fd1b2d134a98e',
@@ -54,7 +57,7 @@ const FILES = {
   'icons/icon-192.png': '67c604791ec9f8f0',
   'icons/icon-512.png': 'ecf5c867f8327711'
 };
-const VERSION = '443765785a';
+const VERSION = '885a2f6bf1';
 /* BizQuest shares this web address. Only caches that start with this name are ever opened or cleared */
 const PRE = 'geoquest-files-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
